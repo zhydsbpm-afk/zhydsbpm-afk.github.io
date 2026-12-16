@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kestrel Bay Dental: calm, careful family dentistry on Harbor Lane</title>
+  <meta name="description" content="Family dentistry on Harbor Lane, Kestrel Bay. Checkups, children's care, same-day emergencies and clear aligners, with published prices, most PPO plans accepted and Saturday mornings. Ask Wren, our assistant, anything.">
+  <meta name="theme-color" content="#0A3F46">
+  <meta name="color-scheme" content="light">
+
+  <!-- Open Graph / social. Replace og:url and og:image with absolute URLs after deploying. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kestrel Bay Dental">
+  <meta property="og:title" content="Kestrel Bay Dental: calm, careful family dentistry">
+  <meta property="og:description" content="Published prices, Saturday mornings, same-day emergencies, and Wren, an assistant that books you in from the chat. A portfolio concept.">
+  <meta property="og:image" content="https://zhydsbpm-afk.github.io/kestrel-bay-dental/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kestrel Bay Dental website with the Wren chat assistant open">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kestrel Bay Dental: calm, careful family dentistry">
+  <meta name="twitter:description" content="A small-business site with a chat assistant that answers questions and takes booking requests. Portfolio concept.">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23B5532B'/%3E%3Cpath fill='%23FBF8F3' d='M3 15.2c3.4-1.6 7.3-1.5 10.4.7L16 12l2.6 3.9c3.1-2.2 7-2.3 10.4-.7-3.5.3-6.6 1.9-8.6 4.6l-2.2.5-2.2 3.9-2.2-3.9-2.2-.5C9.6 17.1 6.5 15.5 3 15.2z'/%3E%3C/svg%3E">
+
+  <script>
+    /* Motion gate: hidden "before" states only exist under html.motion.
+       ?static=1 or prefers-reduced-motion = everything at its final state. */
+    (function (d) {
+      var h = d.documentElement;
+      h.classList.remove('no-js'); h.classList.add('js');
+      var isStatic = /[?&]static=1(&|$)/.test(location.search);
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (isStatic) h.classList.add('is-static');
+      else if (!reduce) h.classList.add('motion');
+      // Safety net: never leave content hidden if the animation library fails to load.
+      setTimeout(function () { if (!h.classList.contains('motion-ready')) h.classList.remove('motion'); }, 3500);
+    })(document);
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&family=Atkinson+Hyperlegible+Next:wght@400..800&family=Atkinson+Hyperlegible+Mono:wght@400..600&display=swap">
+  <!-- Only the hero plate is preloaded; every other picture is lazy. -->
+  <link rel="preload" as="image" type="image/webp" media="(min-width: 601px)" imagesrcset="img/hero-plate-1280.webp 1280w, img/hero-plate-1920.webp 1920w, img/hero-plate-2720.webp 2720w" imagesizes="(min-width: 1600px) 2000px, 125vw" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" media="(max-width: 600px)" imagesrcset="img/hero-plate-m-640.webp 640w, img/hero-plate-m-960.webp 960w, img/hero-plate-m-1200.webp 1200w" imagesizes="118vw" fetchpriority="high">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="chat/widget.css">
+  <meta property="og:url" content="https://zhydsbpm-afk.github.io/kestrel-bay-dental/">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Inline SVG sprite: one consistent 32px line-icon set -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <path id="tooth" d="M11 5C7.6 5 5.5 7.7 5.5 11.3c0 3.6 1.4 6.2 2.1 10.1.5 3 1.1 5.6 2.9 5.6 2 0 2.2-3.7 3.5-6.1.6-1.1 1.4-1.6 2-1.6s1.4.5 2 1.6c1.3 2.4 1.5 6.1 3.5 6.1 1.8 0 2.4-2.6 2.9-5.6.7-3.9 2.1-6.5 2.1-10.1C26.5 7.7 24.4 5 21 5c-1.9 0-3.3 1.2-5 1.2S12.9 5 11 5z"/>
+      <path id="bird" d="M3 15.2c3.4-1.6 7.3-1.5 10.4.7L16 12l2.6 3.9c3.1-2.2 7-2.3 10.4-.7-3.5.3-6.6 1.9-8.6 4.6l-2.2.5-2.2 3.9-2.2-3.9-2.2-.5C9.6 17.1 6.5 15.5 3 15.2z"/>
+    </defs>
+    <symbol id="i-check" viewBox="0 0 32 32"><use href="#tooth"/><path d="M11.8 13.6l3 3 5.4-6"/></symbol>
+    <symbol id="i-kids" viewBox="0 0 32 32"><use href="#tooth"/><path d="M12.2 13.2c1.9 2.2 5.7 2.2 7.6 0"/><path d="M12.6 10h.01M19.4 10h.01" stroke-width="2.4"/></symbol>
+    <symbol id="i-emergency" viewBox="0 0 32 32"><use href="#tooth"/><path d="M17.4 6.4l-2.6 4.4 3 2.2-2.4 4.6"/></symbol>
+    <symbol id="i-restore" viewBox="0 0 32 32"><use href="#tooth"/><path d="M6.4 12.6c3.2 1.3 6.4 1.9 9.6 1.9s6.4-.6 9.6-1.9"/></symbol>
+    <symbol id="i-whiten" viewBox="0 0 32 32"><g transform="translate(-2 2) scale(.9)"><use href="#tooth"/></g><path d="M26.5 6.5l2.6-2.6M27.6 11h3.2M22.4 3V.6"/></symbol>
+    <symbol id="i-aligner" viewBox="0 0 32 32"><path d="M6 8.5c0 10.6 4.3 18 10 18s10-7.4 10-18"/><path d="M11 8.5c0 7.4 2.2 12.6 5 12.6s5-5.2 5-12.6"/><path d="M7.6 14.6l3.8-1M24.4 14.6l-3.8-1M10.6 20.4l3-2.2M21.4 20.4l-3-2.2"/></symbol>
+    <symbol id="i-implant" viewBox="0 0 32 32"><path d="M10 4.5h12c1.3 0 2.3 1.1 2.3 2.6 0 2.6-1.8 4.6-4.3 4.6h-8c-2.5 0-4.3-2-4.3-4.6 0-1.5 1-2.6 2.3-2.6z"/><path d="M12.6 14.6h6.8l-1.2 13h-4.4z"/><path d="M12.8 18.6h6.4M13.2 22.6h5.6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 32 32"><path d="M16 28.5s-8.5-8.1-8.5-14.7a8.5 8.5 0 1 1 17 0c0 6.6-8.5 14.7-8.5 14.7z"/><circle cx="16" cy="13.6" r="3.2"/></symbol>
+    <symbol id="i-car" viewBox="0 0 32 32"><path d="M5.5 20.5v-4.2l2.6-6.4c.4-1 1.3-1.6 2.3-1.6h11.2c1 0 1.9.6 2.3 1.6l2.6 6.4v4.2z"/><path d="M5.5 20.5v3.5M26.5 20.5v3.5M5.6 16.3h20.8"/><path d="M10 18.6h.01M22 18.6h.01" stroke-width="2.6"/></symbol>
+    <symbol id="i-bus" viewBox="0 0 32 32"><rect x="7.5" y="4.5" width="17" height="19" rx="3"/><path d="M7.5 15.5h17M7.5 10h17M11 23.5v3.5M21 23.5v3.5"/><path d="M11.6 19.4h.01M20.4 19.4h.01" stroke-width="2.6"/></symbol>
+    <symbol id="i-access" viewBox="0 0 32 32"><circle cx="14.5" cy="5.8" r="2.3"/><path d="M14.5 10v8.2h7.2l3 6.3"/><path d="M14.5 13.6h6"/><path d="M10.6 14.8a7.4 7.4 0 1 0 9.4 10.4"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 32 32"><path d="M9.6 4.8l3.8 5.2-2.6 2.9c1.6 3.6 4.5 6.5 8.2 8.2l2.9-2.6 5.2 3.8-1.6 4.1c-.4 1-1.4 1.6-2.4 1.4C13.5 26.4 5.6 18.5 4.2 8.9c-.2-1 .4-2 1.4-2.4z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 32 32"><rect x="4.5" y="7.5" width="23" height="17" rx="2.5"/><path d="M5.5 9l10.5 8.2L26.5 9"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 32 32"><path d="M6 16h19M18.5 9l7 7-7 7"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 32 32"><path d="M6 9.2c0-2 1.6-3.7 3.7-3.7h12.6c2.1 0 3.7 1.7 3.7 3.7v8.8c0 2.1-1.6 3.7-3.7 3.7h-8.1l-5.4 4.6v-4.6c-1.6 0-2.8-1.6-2.8-3.7z"/></symbol>
+  </svg>
+
+  <header class="site-header" data-header>
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Kestrel Bay Dental, home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16"/><use href="#bird" class="brand-bird"/></svg>
+        <span class="brand-word">Kestrel Bay <span>Dental</span></span>
+      </a>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a class="u-link" href="#care">Care</a></li>
+          <li><a class="u-link" href="#prices">Prices</a></li>
+          <li><a class="u-link" href="#people">People</a></li>
+          <li><a class="u-link" href="#reviews">Reviews</a></li>
+          <li><a class="u-link" href="#visit">Visit</a></li>
+        </ul>
+        <a class="nav-phone" href="tel:+17075550142"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>(707) 555-0142</a>
+      </nav>
+      <button class="btn btn-accent btn-sm header-cta" type="button" data-chat-send="Book an appointment">Book a visit</button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-menu>
+        <span class="sr-only">Menu</span><span class="menu-lines" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <!-- Layered hero: harbour plate (slowest) → headline → kestrel cutout (fastest). Positions live in css/site.css. -->
+      <div class="hero-stage" data-hero-stage>
+        <h1 class="hero-title" id="hero-title" data-layer="title">
+          <span class="line"><span class="line-inner">Calm, careful</span></span>
+          <span class="line line-2"><span class="line-inner">dentistry on</span></span>
+          <span class="line line-3"><span class="line-inner"><em>Harbor Lane.</em></span></span>
+        </h1>
+        <figure class="hero-plate" data-hero-plate>
+          <div class="hero-frame" data-hero-frame>
+            <div class="plate" data-layer="plate">
+              <picture>
+                <source media="(max-width: 600px)" srcset="img/hero-plate-m-640.webp 640w, img/hero-plate-m-960.webp 960w, img/hero-plate-m-1200.webp 1200w" sizes="118vw" width="1200" height="1400">
+                <img class="plate-img" src="img/hero-plate-1920.webp" srcset="img/hero-plate-1280.webp 1280w, img/hero-plate-1920.webp 1920w, img/hero-plate-2720.webp 2720w" sizes="(min-width: 1600px) 2000px, 125vw" width="2720" height="1530" alt="The harbour below Gull Street Park at first light: a stone breakwater with three small boats, flat grey water and low hills across the bay, with a kestrel hovering over the grass." fetchpriority="high" decoding="async">
+              </picture>
+            </div>
+            <div class="bird" data-layer="bird" aria-hidden="true">
+              <img src="img/hero-kestrel-482.webp" srcset="img/hero-kestrel-289.webp 289w, img/hero-kestrel-482.webp 482w" sizes="(max-width: 600px) 47vw, 22vw" width="482" height="286" alt="" decoding="async">
+            </div>
+          </div>
+        </figure>
+      </div>
+
+      <div class="wrap hero-under">
+        <div class="hero-copy">
+          <p class="eyebrow" data-hero-fade>Family dentistry · 214 Harbor Lane · Since 2012</p>
+          <p class="lede" data-hero-fade>Four of us, two treatment rooms that look out over the bay, and appointments that run on time. Checkups, children’s care, same-day emergencies and clear aligners, with every price published below.</p>
+          <div class="hero-actions" data-hero-fade>
+            <button class="btn btn-accent" type="button" data-chat-send="Book an appointment">Book a visit</button>
+            <button class="btn-text" type="button" data-chat-open>
+              <svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>
+              <span class="u-link">Ask Wren a question</span>
+            </button>
+          </div>
+          <p class="hero-note" data-hero-fade>Wren is our assistant. It answers in seconds and can request a booking right from the chat.</p>
+        </div>
+
+        <div class="hero-side">
+          <div class="today-card" data-today-card>
+            <p class="label">Today<span data-today-name></span></p>
+            <p class="today-status" data-today-status>Open Mon to Thu 8:00&nbsp;AM to 6:00&nbsp;PM, Fri 8:00&nbsp;AM to 3:00&nbsp;PM, Sat 9:00&nbsp;AM to 1:00&nbsp;PM.</p>
+            <button class="today-ask" type="button" data-chat-send="Do you have availability this week?">
+              <span class="u-link">Ask about this week’s openings</span>
+              <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </button>
+          </div>
+          <p class="cap hero-cap" data-hero-fade><span>06:52</span>Gull Street Park, looking west over the bay. The kestrel is there most mornings around seven.</p>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <dl class="facts" data-reveal-group>
+          <div class="fact" data-reveal><dt>Opened on Harbor Lane</dt><dd><span data-count="2012" data-count-plain>2012</span></dd></div>
+          <div class="fact" data-reveal><dt>Families on our books</dt><dd><span data-count="2840">2,840</span></dd></div>
+          <div class="fact" data-reveal><dt>Average rating, 612 reviews</dt><dd><span data-count="4.9" data-decimals="1">4.9</span><small>/5</small></dd></div>
+          <div class="fact" data-reveal><dt>Average wait in the lobby</dt><dd><span data-count="4">4</span><small>min</small></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============ 01 CARE ============ -->
+    <section class="section care" id="care" aria-labelledby="care-title">
+      <div class="wrap split">
+        <div class="split-aside">
+          <p class="tag" data-reveal><b>Care</b><span>7 treatments, 1 roof</span></p>
+          <h2 class="h2" id="care-title" data-words>Everything a family’s teeth need, under one roof.</h2>
+          <p class="aside-copy" data-reveal>From a toddler’s first visit to a crown at seventy, we do almost all of it here. The rare exceptions (deeply impacted wisdom teeth, complex surgery) go to specialists we know by name.</p>
+          <p data-reveal><a class="u-link strong-link" href="#prices">See every price</a></p>
+        </div>
+
+        <ol class="service-list">
+          <li class="service" data-reveal>
+            <svg class="svc-ico" aria-hidden="true"><use href="#i-check"/></svg>
+            <div class="svc-body">
+              <h3>Checkups &amp; cleanings</h3>
+              <p>Fifty unhurried minutes with Leo or one of our hygienists, then an exam with your dentist. Low-dose digital x-rays only when they’re due.</p>
+            </div>
+            <p class="svc-price"><span>from</span> $129</p>
+            <button class="svc-ask" type="button" data-chat-send="Tell me about checkups and cleanings"><span class="sr-only">Ask Wren about checkups and cleanings</span><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg></button>
+          </li>
+          <li class="service" data-reveal>
+            <svg class="svc-ico" aria-hidden="true"><use href="#i-kids"/></svg>
+            <div class="svc-body">
+              <h3>Children’s dentistry</h3>
+              <p>Dr. Sato sees kids from their first tooth. Parents stay in the room, there are cartoons on the ceiling, and siblings can be booked back-to-back.</p>
+            </div>
+            <p class="svc-price"><span>from</span> $89</p>
+            <button class="svc-ask" type="button" data-chat-send="Do you see kids?"><span class="sr-only">Ask Wren about children’s dentistry</span><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg></button>
+          </li>
+          <li class="service" data-reveal>
+            <svg class="svc-ico" aria-hidden="true"><use href="#i-emergency"/></svg>
+            <div class="svc-body">
+              <h3>Same-day emergencies</h3>
+              <p>Toothache, swelling, a cracked or knocked-out tooth. We hold emergency slots every weekday morning, and there’s an on-call line after hours.</p>
+            </div>
+            <p class="svc-price"><span>exam</span> $79</p>
+            <button class="svc-ask" type="button" data-chat-send="I have a dental emergency"><span class="sr-only">Ask Wren about emergencies</span><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg></button>
+          </li>
+          <li class="service" data-reveal>
+            <svg class="svc-ico" aria-hidden="true"><use href="#i-restore"/></svg>
+            <div class="svc-body">
+              <h3>Fillings, crowns &amp; root canals</h3>
+              <p>Tooth-colored, mercury-free fillings in a single visit. Porcelain crowns and root canals that feel much like a filling, with thorough numbing.</p>
+            </div>
+            <p class="svc-price"><span>from</span> $165</p>
+            <button class="svc-ask" type="button" data-chat-send="Is a root canal painful?"><span class="sr-only">Ask Wren about fillings, crowns and root canals</span><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg></button>
+          </li>
+          <li class="service" data-reveal>
+            <svg class="svc-ico" aria-hidden="true"><use href="#i-whiten"/></svg>
+            <div class="svc-body">
+              <h3>Whitening &amp; veneers</h3>
+              <p>In-office whitening in about ninety minutes, usually four to eight shades brighter, or a custom take-home kit. Veneers start with a smile preview.</p>
+            </div>
+            <p class="svc-price"><span>from</span> $199</p>
+            <button class="svc-ask" type="button" data-chat-send="How much is teeth whitening?"><span class="sr-only">Ask Wren about whitening and veneers</span><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg></button>
+          </li>
+          <li class="service" data-reveal>
+            <svg class="svc-ico" aria-hidden="true"><use href="#i-aligner"/></svg>
+            <div class="svc-body">
+              <h3>Clear aligners</h3>
+              <p>Dr. Reyes plans treatment from a 3D scan, so no impression trays. Most cases take six to eighteen months. The consultation is free.</p>
+            </div>
+            <p class="svc-price"><span>from</span> $3,400</p>
+            <button class="svc-ask" type="button" data-chat-send="Tell me about clear aligners"><span class="sr-only">Ask Wren about clear aligners</span><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg></button>
+          </li>
+          <li class="service" data-reveal>
+            <svg class="svc-ico" aria-hidden="true"><use href="#i-implant"/></svg>
+            <div class="svc-body">
+              <h3>Implants &amp; dentures</h3>
+              <p>Permanent replacements for missing teeth, planned on a free 3D-scan consult, plus comfortable full and partial dentures.</p>
+            </div>
+            <p class="svc-price"><span>from</span> $1,800</p>
+            <button class="svc-ask" type="button" data-chat-send="Do you do implants?"><span class="sr-only">Ask Wren about implants and dentures</span><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg></button>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ ROOMS ============ -->
+    <section class="section rooms" id="rooms" aria-labelledby="rooms-title">
+      <div class="wrap">
+        <div class="section-head section-head-wide">
+          <p class="tag" data-reveal><b>Rooms</b><span>2 chairs, both facing the bay</span></p>
+          <h2 class="h2" id="rooms-title" data-words>Two quiet rooms with a view of the boats.</h2>
+          <p class="head-copy" data-reveal>Both chairs face a north-west window about 2.4&nbsp;m from the glass, so there is something to look at besides the ceiling. The waiting room is a single bench by the front door, and most mornings you’ll sit on it for about four minutes.</p>
+        </div>
+        <div class="rooms-grid">
+          <figure class="room room-main" data-reveal>
+            <div class="room-pic" data-parallax="0.04">
+              <img src="img/room-treatment-1280.webp" srcset="img/room-treatment-800.webp 800w, img/room-treatment-1280.webp 1280w, img/room-treatment-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 62vw" width="1920" height="1280" loading="lazy" decoding="async" alt="Treatment room 1 before opening: a teal dental chair with its lamp folded back, a white cabinet with a rust-coloured cup on the counter, and a wide window onto the grey harbour.">
+            </div>
+            <figcaption class="cap"><span>07:40</span>Room 1 before the first patient. Window faces north-west over the harbour.</figcaption>
+          </figure>
+          <figure class="room room-side" data-reveal>
+            <div class="room-pic" data-parallax="-0.04">
+              <img src="img/room-waiting-900.webp" srcset="img/room-waiting-600.webp 600w, img/room-waiting-900.webp 900w, img/room-waiting-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 32vw" width="1200" height="1500" loading="lazy" decoding="async" alt="The waiting area by the front door: a low oak bench with teal cushions, a folded rust throw, a small side table with dry grasses in a jug, and a window onto the street.">
+            </div>
+            <figcaption class="cap"><span>07:45</span>The bench by the front door. Average wait: 4&nbsp;min.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 02 PRICES ============ -->
+    <section class="section prices" id="prices" aria-labelledby="prices-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="tag" data-reveal><b>Prices &amp; insurance</b><span>12 items, 2026 rates</span></p>
+          <h2 class="h2" id="prices-title" data-words>The price on the website is the price on the bill.</h2>
+        </div>
+        <div class="prices-grid">
+          <div class="price-table" data-reveal>
+            <div class="table-head"><span>Self-pay, per visit</span><span>2026</span></div>
+            <ul class="tide">
+              <li><span>New-patient visit <small>exam, full x-rays, cleaning</small></span><b>$189</b></li>
+              <li><span>Checkup &amp; cleaning</span><b>$129</b></li>
+              <li><span>Kids’ checkup &amp; cleaning <small>under 14</small></span><b>$89</b></li>
+              <li><span>Emergency exam <small>includes an x-ray</small></span><b>$79</b></li>
+              <li><span>Tooth-colored filling</span><b><i>from</i> $165</b></li>
+              <li><span>Deep cleaning <small>per quarter of the mouth</small></span><b><i>from</i> $240</b></li>
+              <li><span>Root canal</span><b><i>from</i> $780</b></li>
+              <li><span>Porcelain crown</span><b><i>from</i> $1,150</b></li>
+              <li><span>Whitening <small>in-office / take-home kit</small></span><b>$349 / $199</b></li>
+              <li><span>Custom night guard</span><b>$420</b></li>
+              <li><span>Clear aligners <small>consultation free</small></span><b><i>from</i> $3,400</b></li>
+              <li><span>Implant with crown</span><b><i>from</i> $3,900</b></li>
+            </ul>
+            <p class="fine">Prices for patients without insurance. Ask us for a written estimate before any treatment. You’ll always get one.</p>
+          </div>
+
+          <div class="price-side">
+            <article class="membership" data-reveal>
+              <p class="label label-light">No insurance?</p>
+              <h3>Bay Smile membership</h3>
+              <p class="m-price"><span class="cur">$</span><span data-count="29">29</span><small>a month</small></p>
+              <p class="m-sub">$19 a month for kids under 14. Cancel any time.</p>
+              <ul class="m-list">
+                <li>Two checkups &amp; cleanings a year</li>
+                <li>All routine x-rays</li>
+                <li>One emergency exam a year</li>
+                <li>15% off every other treatment</li>
+              </ul>
+              <button class="btn btn-paper" type="button" data-chat-send="What is the Bay Smile membership?">Ask Wren about membership</button>
+            </article>
+
+            <article class="insurance" data-reveal>
+              <h3>Insurance, handled</h3>
+              <p>We’re in-network with most major <strong>PPO</strong> plans and file every claim for you. Send your carrier and member ID before your first visit and Ivy, our patient coordinator, will run a free benefits check.</p>
+              <ul class="ins-list">
+                <li>State children’s dental program accepted (under 18)</li>
+                <li>HSA &amp; FSA cards, Apple Pay, Google Pay</li>
+                <li>0% payment plans on treatment over $500, over 6 or 12 months</li>
+                <li>We don’t currently accept HMO/DMO plans</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 03 PEOPLE ============ -->
+    <section class="section people" id="people" aria-labelledby="people-title">
+      <div class="wrap">
+        <div class="section-head section-head-wide">
+          <p class="tag" data-reveal><b>People</b><span>4 clinicians, plus Ivy at the desk</span></p>
+          <h2 class="h2" id="people-title" data-words>Four faces you’ll get to know.</h2>
+          <p class="head-copy" data-reveal>Nobody gets passed around. You’ll see the same dentist and hygienist each time, and Ivy at the front desk will remember your kids’ names.</p>
+        </div>
+
+        <ul class="team">
+          <li class="person" data-reveal>
+            <div class="portrait" data-parallax="-0.06">
+              <img src="img/obj-loupes-480.webp" srcset="img/obj-loupes-480.webp 480w, img/obj-loupes-720.webp 720w" sizes="(max-width: 900px) 46vw, 22vw" width="720" height="900" loading="lazy" decoding="async" alt="Dr. Okafor’s magnifying loupes, folded on a teal cloth by the treatment-room window.">
+            </div>
+            <p class="cap obj-cap">On her counter: 3.5× loupes</p>
+            <h3>Dr. Maya Okafor <span>DDS</span></h3>
+            <p class="role">Founder &amp; general dentist</p>
+            <p>Opened the practice in 2012 after nine years in community clinics. Explains every step before she starts, and runs the Saturday clinic.</p>
+          </li>
+          <li class="person person-offset" data-reveal>
+            <div class="portrait" data-parallax="0.06">
+              <img src="img/obj-aligner-480.webp" srcset="img/obj-aligner-480.webp 480w, img/obj-aligner-720.webp 720w" sizes="(max-width: 900px) 46vw, 22vw" width="720" height="900" loading="lazy" decoding="async" alt="A clear aligner beside its open case and a grey beach pebble on the oak counter.">
+            </div>
+            <p class="cap obj-cap">On his counter: aligner no. 1 of 22</p>
+            <h3>Dr. Daniel Reyes <span>DMD</span></h3>
+            <p class="role">Family &amp; cosmetic dentistry</p>
+            <p>Plans every clear-aligner and veneer case from a 3D scan. Speaks Spanish, and coaches the Bay under-12s on Sunday mornings.</p>
+          </li>
+          <li class="person" data-reveal>
+            <div class="portrait" data-parallax="-0.04">
+              <img src="img/obj-brushes-480.webp" srcset="img/obj-brushes-480.webp 480w, img/obj-brushes-720.webp 720w" sizes="(max-width: 900px) 46vw, 22vw" width="720" height="900" loading="lazy" decoding="async" alt="A glass of small children’s toothbrushes and a folded paper boat on the counter.">
+            </div>
+            <p class="cap obj-cap">On her counter: brushes for ages 2 to 6</p>
+            <h3>Dr. Hana Sato <span>DDS</span></h3>
+            <p class="role">Children’s dentistry</p>
+            <p>Sees patients from first tooth to first job. Speaks Japanese, and keeps a drawer of stickers that is somehow never empty.</p>
+          </li>
+          <li class="person person-offset" data-reveal>
+            <div class="portrait" data-parallax="0.05">
+              <img src="img/obj-tray-480.webp" srcset="img/obj-tray-480.webp 480w, img/obj-tray-720.webp 720w" sizes="(max-width: 900px) 46vw, 22vw" width="720" height="900" loading="lazy" decoding="async" alt="A hygienist’s steel tray laid out with a mirror, a probe, a scaler and cotton rolls.">
+            </div>
+            <p class="cap obj-cap">On his counter: the 8:00 tray</p>
+            <h3>Leo Mercer <span>RDH</span></h3>
+            <p class="role">Lead hygienist</p>
+            <p>Twelve years of cleanings and a reputation for the gentlest scaling on the coast. Ask him about tide times. Actually, maybe don’t.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 04 REVIEWS ============ -->
+    <section class="section reviews" id="reviews" aria-labelledby="reviews-title">
+      <div class="wrap">
+        <div class="reviews-grid">
+          <div class="reviews-head">
+            <p class="tag" data-reveal><b>Word of mouth</b><span>612 reviews</span></p>
+            <h2 class="h2" id="reviews-title" data-words>What patients tell their neighbors.</h2>
+            <p class="score" data-reveal><span class="score-num" data-count="4.9" data-decimals="1">4.9</span><span class="score-meta">average across<br>612 reviews</span></p>
+          </div>
+
+          <figure class="quote quote-lead" data-reveal>
+            <blockquote>
+              <p>I’d put off the dentist for six years and expected a lecture. Dr. Okafor showed me the x-rays, explained what could wait and what couldn’t, and the cleaning was honestly the calmest hour of my week.</p>
+            </blockquote>
+            <figcaption><b>Jordan P.</b> New patient, checkup &amp; cleaning · October</figcaption>
+          </figure>
+
+          <div class="quote-stack">
+            <figure class="quote" data-reveal>
+              <p class="quote-tag">Booked via Wren · Sun 10:40 PM</p>
+              <blockquote><p>Booked both kids in from the chat late on a Sunday. Ivy texted on Monday morning with back-to-back slots, and my four-year-old now asks when she can go back.</p></blockquote>
+              <figcaption><b>Alicia M.</b> Parent of two</figcaption>
+            </figure>
+            <figure class="quote" data-reveal>
+              <p class="quote-tag">Emergency · Sat 9:40 AM</p>
+              <blockquote><p>Cracked a molar at breakfast. I was in the chair by 9:40 with a temporary crown by 11, and the bill matched the website to the dollar.</p></blockquote>
+              <figcaption><b>Tom W.</b> Patient since 2019</figcaption>
+            </figure>
+          </div>
+        </div>
+        <p class="disclaimer">Illustrative reviews for a fictional clinic.</p>
+      </div>
+    </section>
+
+    <!-- ============ 05 VISIT ============ -->
+    <section class="section visit" id="visit" aria-labelledby="visit-title">
+      <div class="wrap visit-grid">
+        <div class="map" data-reveal>
+          <svg class="map-art" viewBox="0 0 640 480" role="img" aria-labelledby="map-t">
+            <title id="map-t">Stylized map: the clinic on Harbor Lane at Gull Street, opposite Gull Street Park, with the patient lot behind it and the 14 bus stop on Harbor Lane</title>
+            <rect width="640" height="480" fill="#EDE5D8"/>
+            <path d="M0 246c64-10 112 18 160 54 54 40 96 100 122 180H0z" fill="#CFE1DD"/>
+            <g stroke="#8DB7B0" stroke-width="1.5" stroke-linecap="round" fill="none">
+              <path d="M24 300c10-4 20-4 30 0M84 330c10-4 20-4 30 0M30 420c10-4 20-4 30 0M128 438c10-4 20-4 30 0M70 462c10-4 20-4 30 0M190 462c10-4 20-4 30 0"/>
+            </g>
+            <text x="36" y="392" font-family="'Source Serif 4', Georgia, serif" font-style="italic" font-size="21" fill="#0E5A63">Kestrel Bay</text>
+            <rect x="404" y="34" width="196" height="150" rx="14" fill="#DCE4D2"/>
+            <g fill="#C7D5BA"><circle cx="432" cy="64" r="11"/><circle cx="452" cy="76" r="8"/><circle cx="570" cy="62" r="12"/><circle cx="552" cy="154" r="10"/><circle cx="430" cy="156" r="9"/></g>
+            <text x="502" y="114" text-anchor="middle" font-family="'Atkinson Hyperlegible Mono', monospace" font-size="10.5" font-weight="500" letter-spacing="1" fill="#4C6352">GULL STREET PARK</text>
+            <g fill="none" stroke-linecap="round">
+              <g stroke="#D8CDBC" stroke-width="22">
+                <path d="M110 0C150 120 230 190 330 210s190 18 310 12"/><path d="M380 0 366 480"/><path d="M626 0l12 480"/><path d="M262 194 156 296"/>
+              </g>
+              <g stroke="#FFFFFF" stroke-width="18">
+                <path d="M110 0C150 120 230 190 330 210s190 18 310 12"/><path d="M380 0 366 480"/><path d="M626 0l12 480"/><path d="M262 194 156 296"/>
+              </g>
+              <path d="M156 296 112 340" stroke="#BFB3A1" stroke-width="7"/>
+            </g>
+            <g font-family="'Atkinson Hyperlegible Mono', monospace" font-size="10" font-weight="500" letter-spacing="0.8" fill="#4A6169">
+              <text transform="translate(478 226) rotate(2.4)">HARBOR LANE</text>
+              <text transform="translate(186 118) rotate(52)">HARBOR LANE</text>
+              <text transform="translate(370 452) rotate(-88)">GULL ST</text>
+              <text transform="translate(634 452) rotate(-88)">3RD AVE</text>
+              <text transform="translate(186 272) rotate(-44)">PIER RD</text>
+            </g>
+            <rect x="386" y="270" width="84" height="56" rx="4" fill="#D9CFBF"/>
+            <g transform="translate(415 285)"><rect width="26" height="26" rx="5" fill="#0E5A63"/><text x="13" y="19" text-anchor="middle" font-family="'Atkinson Hyperlegible Next', sans-serif" font-size="16" font-weight="700" fill="#fff">P</text></g>
+            <rect x="386" y="236" width="84" height="30" rx="4" fill="#0F2B33"/>
+            <g transform="translate(590 198)"><circle r="12" fill="#FBF8F3" stroke="#0F2B33" stroke-width="2"/><text y="4" text-anchor="middle" font-family="'Atkinson Hyperlegible Next', sans-serif" font-size="10.5" font-weight="700" fill="#0F2B33">14</text></g>
+            <g class="map-pin" transform="translate(428 234)">
+              <path d="M0 0c-14-16-22-26-22-38a22 22 0 0 1 44 0C22-26 14-16 0 0z" fill="#B5532B"/>
+              <circle cy="-38" r="8" fill="#FBF8F3"/>
+            </g>
+            <g transform="translate(478 256)">
+              <rect width="138" height="42" rx="6" fill="#FFFFFF" stroke="#0F2B33" stroke-opacity=".15"/>
+              <text x="12" y="18" font-family="'Atkinson Hyperlegible Next', sans-serif" font-size="11.5" font-weight="700" fill="#0F2B33">Kestrel Bay Dental</text>
+              <text x="12" y="33" font-family="'Atkinson Hyperlegible Next', sans-serif" font-size="10" fill="#4A6169">214 Harbor Lane, Suite 3</text>
+            </g>
+            <g transform="translate(60 46)">
+              <path d="M0 22 8-4l8 26-8-6z" fill="#0F2B33"/>
+              <text x="8" y="-12" text-anchor="middle" fill="#0F2B33" font-family="'Atkinson Hyperlegible Next', sans-serif" font-size="11" font-weight="700">N</text>
+            </g>
+            <g transform="translate(478 452)" font-family="'Atkinson Hyperlegible Mono', monospace" font-size="10" fill="#4A6169">
+              <path d="M0 0h100M0-5v10M50-3v6M100-5v10" stroke="#0F2B33" stroke-width="1.6"/>
+              <text x="108" y="4">100 m</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="visit-info">
+          <p class="tag" data-reveal><b>Visit</b><span>1 min from the 14 bus</span></p>
+          <h2 class="h2" id="visit-title" data-words>Find us across from the park.</h2>
+          <address class="address" data-reveal>
+            214 Harbor Lane, Suite 3<br>Kestrel Bay, CA 95410
+          </address>
+
+          <div class="hours" data-reveal>
+            <div class="hours-head"><h3 class="label">Opening hours</h3><span class="open-pill" data-open-pill hidden></span></div>
+            <table class="hours-table">
+              <caption class="sr-only">Opening hours, Pacific time</caption>
+              <tbody>
+                <tr data-dow="1"><th scope="row">Monday</th><td>8:00 AM to 6:00 PM</td></tr>
+                <tr data-dow="2"><th scope="row">Tuesday</th><td>8:00 AM to 6:00 PM</td></tr>
+                <tr data-dow="3"><th scope="row">Wednesday</th><td>8:00 AM to 6:00 PM</td></tr>
+                <tr data-dow="4"><th scope="row">Thursday</th><td>8:00 AM to 6:00 PM</td></tr>
+                <tr data-dow="5"><th scope="row">Friday</th><td>8:00 AM to 3:00 PM</td></tr>
+                <tr data-dow="6"><th scope="row">Saturday</th><td>9:00 AM to 1:00 PM</td></tr>
+                <tr data-dow="0"><th scope="row">Sunday</th><td>Closed</td></tr>
+              </tbody>
+            </table>
+            <p class="fine">After hours, existing patients can call our on-call line on <a class="u-link" href="tel:+17075550199">(707) 555-0199</a>.</p>
+          </div>
+
+          <ul class="getting-here" data-reveal>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-car"/></svg><span><b>Free patient lot</b> behind the building, entered from Gull Street. 12 spaces, 2 with EV chargers.</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-bus"/></svg><span><b>The 14 bus</b> stops at Harbor &amp; 3rd, a minute’s walk.</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-access"/></svg><span><b>Step-free</b> ground-floor entrance, accessible restroom and parking.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 06 CONTACT ============ -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <p class="tag" data-reveal><b>Write to us</b><span>reply within 1 business hour</span></p>
+          <h2 class="h2" id="contact-title" data-words>A real person reads every message.</h2>
+          <p data-reveal>We reply within one business hour while we’re open. For anything urgent, call. For quick questions, Wren is usually faster.</p>
+          <ul class="contact-lines" data-reveal>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><a class="u-link" href="tel:+17075550142">(707) 555-0142</a><span>call or text</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><a class="u-link" href="mailto:hello@kestrelbay.example">hello@kestrelbay.example</a></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span class="plain">214 Harbor Lane, Suite 3</span></li>
+          </ul>
+        </div>
+
+        <form class="contact-form" method="post" action="#contact" novalidate data-contact-form data-reveal>
+          <div class="field">
+            <label for="cf-name">Your name</label>
+            <input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="80">
+            <p class="field-error" id="cf-name-err" hidden>Please tell us your name.</p>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="cf-email">Email</label>
+              <input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="120" aria-describedby="cf-email-err">
+              <p class="field-error" id="cf-email-err" hidden>Please enter a valid email address.</p>
+            </div>
+            <div class="field">
+              <label for="cf-phone">Phone <span class="opt">(optional)</span></label>
+              <input id="cf-phone" name="phone" type="tel" autocomplete="tel" maxlength="30">
+            </div>
+          </div>
+          <div class="field">
+            <label for="cf-topic">What’s it about?</label>
+            <select id="cf-topic" name="topic">
+              <option>Booking or rescheduling</option>
+              <option>Insurance or billing</option>
+              <option>A question for the dentist</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cf-msg">Message</label>
+            <textarea id="cf-msg" name="message" rows="4" required maxlength="1500"></textarea>
+            <p class="field-error" id="cf-msg-err" hidden>Please add a short message.</p>
+          </div>
+          <div class="form-foot">
+            <button class="btn btn-accent" type="submit">Send message</button>
+            <p class="fine">Demo form: nothing is sent or stored.</p>
+          </div>
+          <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="footer-word" aria-hidden="true">Kestrel Bay <em>Dental</em></p>
+      <div class="footer-grid">
+        <div>
+          <h2 class="label label-light">Visit</h2>
+          <p>214 Harbor Lane, Suite 3<br>Kestrel Bay, CA 95410</p>
+        </div>
+        <div>
+          <h2 class="label label-light">Hours</h2>
+          <p>Mon to Thu: 8:00 AM to 6:00 PM<br>Fri: 8:00 AM to 3:00 PM<br>Sat: 9:00 AM to 1:00 PM</p>
+        </div>
+        <div>
+          <h2 class="label label-light">Contact</h2>
+          <p><a class="u-link" href="tel:+17075550142">(707) 555-0142</a><br><a class="u-link" href="mailto:hello@kestrelbay.example">hello@kestrelbay.example</a></p>
+        </div>
+        <div>
+          <h2 class="label label-light">Quick links</h2>
+          <p><a class="u-link" href="#care">Care</a> · <a class="u-link" href="#prices">Prices</a> · <a class="u-link" href="#visit">Visit</a><br><button class="link-btn u-link" type="button" data-chat-open>Chat with Wren</button></p>
+        </div>
+      </div>
+      <div class="footer-base">
+        <p>© 2026 Kestrel Bay Dental</p>
+        <p class="footer-note">Portfolio concept — fictional clinic. The assistant runs in demo mode.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat first: the demo brain + the widget. Swap bot-demo.js for an API responder to go live. -->
+  <script src="chat/bot-demo.js"></script>
+  <script src="chat/widget.js"></script>
+  <!-- Motion (optional: the page is complete without it) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

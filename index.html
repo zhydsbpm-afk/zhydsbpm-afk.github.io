@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Six concept sites — portfolio demos</title>
+<meta name="description" content="Six working demo sites for fictional businesses and products: a pottery scroll story, a headphone product page, a SaaS landing page, a dental clinic with a chat assistant, a Japanese local-business page and a lead pipeline simulation.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Six concept sites — portfolio demos">
+<meta property="og:description" content="Working demo sites for fictional businesses and products. Open one and scroll through.">
+<meta property="og:image" content="https://zhydsbpm-afk.github.io/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A list of six concept sites with a thumbnail of each">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4f1ea">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f4f1ea'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%238a3b22'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f4f1ea;
+    --ink: #1d1c1a;
+    --muted: #6b675f;
+    --rule: #d9d3c7;
+    --accent: #8a3b22;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 400 1rem/1.55 var(--sans);
+    font-feature-settings: "kern", "liga";
+    text-rendering: optimizeLegibility;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 56px); }
+  header.wrap { padding-top: clamp(56px, 11vw, 128px); }
+  .intro { padding-bottom: clamp(36px, 6vw, 64px); border-bottom: 1px solid var(--rule); }
+  .kicker {
+    margin: 0 0 18px; font-size: .8125rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  h1 {
+    margin: 0; max-width: 16ch;
+    font: 400 clamp(2.4rem, 6.2vw, 4.6rem)/1.04 var(--serif);
+    letter-spacing: -0.015em; text-wrap: balance;
+  }
+  .lede { margin: 22px 0 0; max-width: 46ch; color: var(--muted); font-size: clamp(1rem, 1.6vw, 1.125rem); text-wrap: pretty; }
+  ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; }
+  li { border-bottom: 1px solid var(--rule); }
+  .item {
+    display: grid; gap: 18px; padding: clamp(28px, 5vw, 48px) 0;
+    color: inherit; text-decoration: none;
+  }
+  .thumb {
+    display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630;
+    background: #e6e1d6; border-radius: 2px;
+    box-shadow: 0 0 0 1px rgba(29, 28, 26, .08);
+    transition: opacity .3s ease;
+  }
+  .meta { display: grid; grid-template-columns: 2.5rem 1fr; column-gap: 8px; align-items: baseline; }
+  .num { font-size: .875rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  h2 { margin: 0; font: 400 clamp(1.5rem, 2.6vw, 1.875rem)/1.15 var(--serif); letter-spacing: -0.005em; }
+  .kind { grid-column: 2; margin: 4px 0 0; font-size: .8125rem; letter-spacing: .04em; color: var(--muted); }
+  .desc { grid-column: 2; margin: 12px 0 0; max-width: 52ch; text-wrap: pretty; }
+  .open {
+    grid-column: 2; justify-self: start; margin-top: 14px;
+    display: inline-flex; align-items: center; gap: .45em; min-height: 44px;
+    font-size: .9375rem; color: var(--accent);
+    border-bottom: 1px solid transparent;
+  }
+  .open span { transition: transform .25s ease; }
+  .item:hover .open, .item:focus-visible .open { border-bottom-color: currentColor; }
+  .item:hover .open span { transform: translateX(3px); }
+  .item:hover .thumb { opacity: .92; }
+  .item:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 2px; }
+  footer { padding: 40px 0 56px; color: var(--muted); font-size: .875rem; }
+  footer p { margin: 0; max-width: 60ch; }
+
+  @media (min-width: 760px) {
+    ol { grid-template-columns: 1fr 1fr; column-gap: clamp(32px, 5vw, 72px); }
+    li:nth-last-child(-n+2) { border-bottom: 0; }
+  }
+  @media (max-width: 759px) {
+    li:last-child { border-bottom: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .thumb, .open span { transition: none; }
+    .item:hover .open span { transform: none; }
+  }
+</style>
+  <meta property="og:url" content="https://zhydsbpm-afk.github.io/">
+</head>
+<body>
+<main>
+  <header class="wrap">
+    <div class="intro">
+    <p class="kicker">Portfolio &middot; 6 demos</p>
+    <h1>Six concept sites, built to be scrolled</h1>
+    <p class="lede">Each one is a working page for a fictional business or product. Open it on a phone or a laptop and scroll through.</p>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <ol>
+      <li>
+        <a class="item" href="shiohi-kiln/">
+          <img class="thumb" src="img/shiohi-kiln-960.jpg" srcset="img/shiohi-kiln-480.jpg 480w, img/shiohi-kiln-960.jpg 960w" sizes="(min-width: 760px) 50vw, 100vw" width="960" height="504" alt="A wood-fired vase with a pale green glaze running over a rust-coloured body">
+          <div class="meta">
+            <span class="num">01</span>
+            <h2>Shiohi Kiln</h2>
+            <p class="kind">Pottery studio &middot; scroll story</p>
+            <p class="desc">One pot followed from raw clay through throwing, glazing and the kiln firing to the finished piece, each scene scrubbed frame by frame as you scroll.</p>
+            <span class="open">Open demo <span aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="item" href="halden/">
+          <img class="thumb" src="img/halden-960.jpg" srcset="img/halden-480.jpg 480w, img/halden-960.jpg 960w" sizes="(min-width: 760px) 50vw, 100vw" width="960" height="504" alt="Dark over-ear headphones beside the headline “Made to be taken apart”">
+          <div class="meta">
+            <span class="num">02</span>
+            <h2>Halden H1</h2>
+            <p class="kind">Headphones &middot; product page</p>
+            <p class="desc">A pair of headphones turns, comes apart into its parts and goes back together as you scroll, with a colour picker for the three finishes.</p>
+            <span class="open">Open demo <span aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="item" href="tidemark/">
+          <img class="thumb" src="img/tidemark-960.jpg" srcset="img/tidemark-480.jpg 480w, img/tidemark-960.jpg 960w" sizes="(min-width: 760px) 50vw, 100vw" width="960" height="504" alt="Landing page headline “Never run out of your bestsellers” beside a forecast dashboard">
+          <div class="meta">
+            <span class="num">03</span>
+            <h2>Tidemark</h2>
+            <p class="kind">SaaS &middot; landing page</p>
+            <p class="desc">A pinned product dashboard that animates along with the story, a horizontal how-it-works rail, a day-to-night colour shift and a pricing toggle.</p>
+            <span class="open">Open demo <span aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="item" href="kestrel-bay-dental/">
+          <img class="thumb" src="img/kestrel-bay-dental-960.jpg" srcset="img/kestrel-bay-dental-480.jpg 480w, img/kestrel-bay-dental-960.jpg 960w" sizes="(min-width: 760px) 50vw, 100vw" width="960" height="504" alt="Clinic homepage over a harbour view, with the chat panel open">
+          <div class="meta">
+            <span class="num">04</span>
+            <h2>Kestrel Bay Dental</h2>
+            <p class="kind">Dental clinic &middot; site with chat assistant</p>
+            <p class="desc">A chat assistant that answers questions about hours, prices and insurance and takes a visit request inside the chat.</p>
+            <span class="open">Open demo <span aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="item" href="nagisano/">
+          <img class="thumb" src="img/nagisano-960.jpg" srcset="img/nagisano-480.jpg 480w, img/nagisano-960.jpg 960w" sizes="(min-width: 760px) 50vw, 100vw" width="960" height="504" alt="Japanese landing page with a quiet treatment room seen through an arch" loading="lazy" decoding="async">
+          <div class="meta">
+            <span class="num">05</span>
+            <h2 lang="ja">整体院なぎさの</h2>
+            <p class="kind">Bodywork clinic &middot; Japanese landing page</p>
+            <p class="desc">Written in Japanese and laid out to local conventions: first-visit offer, LINE and phone booking buttons, a step-by-step treatment flow and a sticky booking bar.</p>
+            <span class="open">Open demo <span aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="item" href="lead-pipeline/">
+          <img class="thumb" src="img/lead-pipeline-960.jpg" srcset="img/lead-pipeline-480.jpg 480w, img/lead-pipeline-960.jpg 960w" sizes="(min-width: 760px) 50vw, 100vw" width="960" height="504" alt="Simulation page with a run counter, step timings and the workflow settings" loading="lazy" decoding="async">
+          <div class="meta">
+            <span class="num">06</span>
+            <h2>Lead Pipeline</h2>
+            <p class="kind">Automation &middot; interactive simulation</p>
+            <p class="desc">A form-to-CRM pipeline you can run: clean the input, block spam and duplicates, score the lead, log it to Google Sheets, flag hot leads in Slack and draft a reply.</p>
+            <span class="open">Open demo <span aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
+      </li>
+    </ol>
+  </div>
+</main>
+<footer class="wrap">
+  <p>Portfolio concepts. Every business, product, person and price on these sites is fictional.</p>
+</footer>
+</body>
+</html>

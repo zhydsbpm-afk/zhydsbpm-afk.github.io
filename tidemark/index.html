@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tidemark — Demand forecasting &amp; restock alerts for e-commerce brands</title>
+  <meta name="description" content="Tidemark forecasts demand for every SKU in your Shopify store and tells you what to reorder, and by when, weeks before you sell out. Never run out of your bestsellers.">
+  <meta name="theme-color" content="#F6F2EA">
+
+  <!-- Open Graph / social -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tidemark">
+  <meta property="og:title" content="Tidemark — Never run out of your bestsellers">
+  <meta property="og:description" content="Demand forecasting and restock alerts for independent Shopify and e-commerce brands. Know what to reorder, and by when, weeks ahead.">
+  <!-- Social crawlers need an absolute URL: replace with https://your-domain/assets/og-image.png once hosted -->
+  <meta property="og:image" content="https://zhydsbpm-afk.github.io/tidemark/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tidemark landing page: the headline 'Never run out of your bestsellers' beside a demand forecast dashboard">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tidemark — Never run out of your bestsellers">
+  <meta name="twitter:description" content="Demand forecasting and restock alerts for independent Shopify and e-commerce brands.">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230F4C45'/%3E%3Ccircle cx='22' cy='10' r='3.6' fill='%23FF6B3D'/%3E%3Cpath d='M6 17.5c2.7-2.6 5.3-2.6 8 0s5.3 2.6 8 0 4-1.9 4-1.9M6 23.5c2.7-2.6 5.3-2.6 8 0s5.3 2.6 8 0 4-1.9 4-1.9' fill='none' stroke='%23F6F2EA' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,200..800;1,100..125,200..800&amp;family=Azeret+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    /* Motion gate. The page is complete without JS. "motion-pending" only hides the hero intro
+       until the animation layer boots; motion.js swaps it for "motion" once GSAP is verified.
+       ?static=1 and prefers-reduced-motion never enter motion mode. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      var q = location.search;
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (/[?&]at=/.test(q)) d.classList.add('is-at');          /* screenshot frames: no CSS transitions */
+      if (/[?&]static=1/.test(q)) { d.classList.add('is-static'); return; }
+      if (!reduce) d.classList.add('motion-pending');
+    })();
+    window.__tmNoMotion = function () { document.documentElement.classList.remove('motion-pending', 'motion'); };
+  </script>
+  <meta property="og:url" content="https://zhydsbpm-afk.github.io/tidemark/">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Scroll-driven colour layer (opacity only) -->
+  <div class="backdrop" aria-hidden="true"><div class="backdrop__night"></div></div>
+
+  <!-- Tide gauge scroll indicator (decorative, desktop) -->
+  <div class="gauge" aria-hidden="true">
+    <span class="gauge__label">HW</span>
+    <span class="gauge__track"><span class="gauge__fill"></span><span class="gauge__mark"></span></span>
+    <span class="gauge__label">LW</span>
+  </div>
+
+  <!-- ============ NAV ============ -->
+  <header class="site-header" id="top">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Tidemark home">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect width="32" height="32" rx="9" fill="currentColor"/>
+          <circle cx="22" cy="10" r="3.6" fill="#FF6B3D"/>
+          <path d="M6 17.5c2.7-2.6 5.3-2.6 8 0s5.3 2.6 8 0 4-1.9 4-1.9M6 23.5c2.7-2.6 5.3-2.6 8 0s5.3 2.6 8 0 4-1.9 4-1.9" fill="none" stroke="#F6F2EA" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <span class="brand__name">Tidemark</span>
+      </a>
+
+      <nav class="nav__primary" aria-label="Primary">
+        <ul class="nav__links">
+          <li><a class="ulink" href="#features">Features</a></li>
+          <li><a class="ulink" href="#how">How it works</a></li>
+          <li><a class="ulink" href="#pricing">Pricing</a></li>
+          <li><a class="ulink" href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav__actions">
+        <a class="nav__login ulink" href="#get-started">Log in</a>
+        <a class="btn btn--primary btn--sm magnetic" href="#get-started"><span class="btn__label">Start free trial</span></a>
+      </div>
+
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="sr-only">Open menu</span>
+        <span class="nav__toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <nav class="container" aria-label="Mobile">
+        <ul class="mobile-menu__links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+        <div class="mobile-menu__actions">
+          <a class="btn btn--ghost" href="#get-started">Log in</a>
+          <a class="btn btn--primary" href="#get-started">Start free trial</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ============ HERO + PRODUCT STORY ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__bg" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="hero__meta" data-hero>
+          <span class="hero__kicker">Demand forecasting for independent brands</span>
+          <span class="hero__release"><b>v4.2</b> Holiday surge forecasting</span>
+        </div>
+        <h1 class="hero__title" id="hero-title" data-split>Never run out of your <em class="hero__em">bestsellers</em>.</h1>
+      </div>
+
+      <div class="container story">
+        <div class="story__copy">
+          <div class="story__intro">
+            <p class="hero__lede" data-hero>Tidemark forecasts demand for every SKU in your Shopify store and tells you what to reorder, and by when, weeks before you sell out. Built for brands with 50 to 5,000 SKUs.</p>
+            <div class="hero__ctas" data-hero>
+              <a class="btn btn--primary btn--lg magnetic" href="#get-started">
+                <span class="btn__label">Start free trial</span>
+                <svg class="btn__icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+              <a class="btn btn--ghost btn--lg" href="#how"><span class="btn__label">See how it works</span></a>
+            </div>
+            <p class="hero__fine" data-hero><span class="hero__fine-item">14-day trial, no card</span> <span aria-hidden="true">/</span> <span class="hero__fine-item">4-minute setup</span> <span aria-hidden="true">/</span> <span class="hero__fine-item">Read-only store access</span></p>
+          </div>
+
+          <ol class="story__steps" aria-label="What Tidemark shows you">
+            <li class="story__step" data-step="0">
+              <p class="story__label"><span>A</span> The past</p>
+              <h2 class="story__title">Every order since day one, split by size and colour.</h2>
+              <p class="story__text">Tidemark reads your order history and live stock across every location, so it learns what actually sells, not what you hoped would.</p>
+            </li>
+            <li class="story__step" data-step="1">
+              <p class="story__label"><span>B</span> The forecast</p>
+              <h2 class="story__title">The next 60 days, with an honest margin of error.</h2>
+              <p class="story__text">Trend, weekly rhythm, seasonality and promo lift, rebuilt nightly at 02:00. The shaded band widens when the future is less certain.</p>
+            </li>
+            <li class="story__step" data-step="2">
+              <p class="story__label"><span>C</span> The action</p>
+              <h2 class="story__title">A date and a quantity, not another dashboard to stare at.</h2>
+              <p class="story__text">The Linen Overshirt in Sand / M sells out on 28 Dec. With a 9-day lead time, you hear about it today, with a 180-unit purchase order already drafted.</p>
+            </li>
+          </ol>
+        </div>
+
+        <div class="story__visual" data-hero>
+          <div class="story__sticky">
+            <div class="mock-stage">
+              <figure class="mock" role="img" aria-label="Tidemark dashboard preview. A 60-day demand forecast for the Linen Overshirt in Sand, size M, projects a stockout on December 28. Three stock cards list products by days of cover, and a restock alert recommends ordering 180 units by Friday 18 December.">
+                <div class="mock__window">
+                  <div class="mock__bar">
+                    <span class="mock__dots"><i></i><i></i><i></i></span>
+                    <span class="mock__tabs">
+                      <span class="mock__tab is-active">Forecast</span>
+                      <span class="mock__tab">Inventory</span>
+                      <span class="mock__tab">Orders</span>
+                    </span>
+                    <span class="mock__search">
+                      <svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                      Search 412 SKUs
+                    </span>
+                  </div>
+
+                  <div class="mock__body">
+                    <div class="mock__side">
+                      <span class="mock__logo"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#0F4C45"/><circle cx="22" cy="10" r="3.6" fill="#FF6B3D"/><path d="M6 17.5c2.7-2.6 5.3-2.6 8 0s5.3 2.6 8 0 4-1.9 4-1.9M6 23.5c2.7-2.6 5.3-2.6 8 0s5.3 2.6 8 0 4-1.9 4-1.9" fill="none" stroke="#F6F2EA" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+                      <span class="mock__nav is-active"><svg viewBox="0 0 24 24"><path d="M3.5 17.5l5-5.5 3.5 3 6.5-7.5" class="ic"/><circle cx="18.5" cy="7.5" r="1.9" class="ic-dot"/></svg></span>
+                      <span class="mock__nav"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5" class="ic"/><rect x="13" y="4" width="7" height="7" rx="1.5" class="ic"/><rect x="4" y="13" width="7" height="7" rx="1.5" class="ic"/><rect x="13" y="13" width="7" height="7" rx="1.5" class="ic"/></svg></span>
+                      <span class="mock__nav"><svg viewBox="0 0 24 24"><path d="M12 4a5.5 5.5 0 0 0-5.5 5.5V13L5 16h14l-1.5-3V9.5A5.5 5.5 0 0 0 12 4zM10 19a2.2 2.2 0 0 0 4 0" class="ic"/></svg><b></b></span>
+                      <span class="mock__nav"><svg viewBox="0 0 24 24"><path d="M6.5 4h8l3.5 3.5V20h-11.5z" class="ic"/><path d="M9.5 11.5h5.5M9.5 15h3.5" class="ic"/></svg></span>
+                    </div>
+
+                    <div class="mock__main">
+                      <div class="mock__head">
+                        <div>
+                          <p class="mock__sku">LN-OVR-SND-M</p>
+                          <p class="mock__title">Linen Overshirt <span>— Sand / M</span></p>
+                        </div>
+                        <span class="mock__flag"><i></i>Stockout in 12 days</span>
+                      </div>
+
+                      <div class="mock__chart-wrap">
+                        <div class="mock__legend">
+                          <span><i class="lg lg--hist"></i>Units sold</span>
+                          <span><i class="lg lg--fc"></i>Forecast</span>
+                          <span class="mock__acc">Accuracy <b class="mock__acc-val" data-count="94.2" data-decimals="1" data-suffix="%">94.2%</b></span>
+                        </div>
+                        <div class="mock__chart">
+                          <svg viewBox="0 0 560 200" class="chart" preserveAspectRatio="xMidYMid meet">
+                            <defs>
+                              <linearGradient id="g-hist" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0" stop-color="#1B6B60" stop-opacity=".22"/>
+                                <stop offset="1" stop-color="#1B6B60" stop-opacity="0"/>
+                              </linearGradient>
+                              <pattern id="p-band" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                                <rect width="6" height="6" fill="#FF6B3D" fill-opacity=".08"/>
+                                <line x1="0" y1="0" x2="0" y2="6" stroke="#FF6B3D" stroke-opacity=".22" stroke-width="2"/>
+                              </pattern>
+                              <clipPath id="clip-past"><rect class="clip-past" x="-4" y="0" width="331" height="204"/></clipPath>
+                              <clipPath id="clip-future"><rect class="clip-future" x="324" y="0" width="240" height="204"/></clipPath>
+                            </defs>
+                            <g class="chart__grid">
+                              <line x1="0" y1="40" x2="560" y2="40"/>
+                              <line x1="0" y1="85" x2="560" y2="85"/>
+                              <line x1="0" y1="130" x2="560" y2="130"/>
+                              <line x1="0" y1="175" x2="560" y2="175"/>
+                            </g>
+                            <line class="chart__today" x1="324.2" y1="14" x2="324.2" y2="200"/>
+                            <g clip-path="url(#clip-past)">
+                              <path class="chart__area" d="M0,120.4 C2.6,118.4 9.4,109.5 14.7,109.1 C20.0,108.7 24.2,117.4 29.5,118.3 C34.8,119.2 38.9,112.4 44.2,114.3 C49.5,116.2 53.6,127.4 58.9,128.7 C64.2,130.0 68.4,122.7 73.7,121.5 C79.0,120.3 83.1,125.3 88.4,121.9 C93.7,118.5 97.9,108.1 103.2,102.8 C108.5,97.5 112.6,92.4 117.9,92.6 C123.2,92.8 127.3,102.3 132.6,104.1 C137.9,105.9 142.1,101.0 147.4,102.5 C152.7,104.0 156.8,112.3 162.1,112.3 C167.4,112.3 171.5,104.1 176.8,102.7 C182.1,101.3 186.3,107.0 191.6,104.3 C196.9,101.6 201.0,92.1 206.3,87.5 C211.6,82.9 215.8,78.7 221.1,78.5 C226.4,78.3 230.5,85.3 235.8,86.5 C241.1,87.7 245.2,82.4 250.5,84.9 C255.8,87.4 260.0,99.3 265.3,100.4 C270.6,101.5 274.7,93.8 280,90.9 C285.3,88.0 289.4,86.9 294.7,84.4 C300.0,81.9 304.2,79.8 309.5,76.8 C314.8,73.8 321.6,69.4 324.2,67.8 L324.2,200 L0,200 Z" fill="url(#g-hist)"/>
+                              <path class="chart__line chart__line--hist" d="M0,120.4 C2.6,118.4 9.4,109.5 14.7,109.1 C20.0,108.7 24.2,117.4 29.5,118.3 C34.8,119.2 38.9,112.4 44.2,114.3 C49.5,116.2 53.6,127.4 58.9,128.7 C64.2,130.0 68.4,122.7 73.7,121.5 C79.0,120.3 83.1,125.3 88.4,121.9 C93.7,118.5 97.9,108.1 103.2,102.8 C108.5,97.5 112.6,92.4 117.9,92.6 C123.2,92.8 127.3,102.3 132.6,104.1 C137.9,105.9 142.1,101.0 147.4,102.5 C152.7,104.0 156.8,112.3 162.1,112.3 C167.4,112.3 171.5,104.1 176.8,102.7 C182.1,101.3 186.3,107.0 191.6,104.3 C196.9,101.6 201.0,92.1 206.3,87.5 C211.6,82.9 215.8,78.7 221.1,78.5 C226.4,78.3 230.5,85.3 235.8,86.5 C241.1,87.7 245.2,82.4 250.5,84.9 C255.8,87.4 260.0,99.3 265.3,100.4 C270.6,101.5 274.7,93.8 280,90.9 C285.3,88.0 289.4,86.9 294.7,84.4 C300.0,81.9 304.2,79.8 309.5,76.8 C314.8,73.8 321.6,69.4 324.2,67.8"/>
+                            </g>
+                            <g clip-path="url(#clip-future)">
+                              <path class="chart__band" d="M324.2,63.8 C326.8,63.8 333.6,62.7 338.9,63.6 C344.2,64.5 348.4,67.0 353.7,68.6 C359.0,70.2 363.1,72.3 368.4,72.5 C373.7,72.7 377.9,72.3 383.2,69.6 C388.5,66.9 392.6,62.4 397.9,57.7 C403.2,53.0 407.3,47.8 412.6,43.4 C417.9,39.0 422.1,35.6 427.4,33.5 C432.7,31.4 436.8,31.3 442.1,31.5 C447.4,31.7 451.5,33.7 456.8,34.6 C462.1,35.5 466.3,37.2 471.6,36.7 C476.9,36.2 481.0,34.0 486.3,31.9 C491.6,29.8 495.8,27.9 501.1,24.9 C506.4,21.9 510.5,18.0 515.8,15.4 C521.1,12.8 525.2,10.8 530.5,10.4 C535.8,10.0 540.0,11.2 545.3,13.1 C550.6,15.0 557.4,19.7 560,21.2 L560,72.4 C557.4,70.5 550.6,64.5 545.3,61.6 C540.0,58.7 535.8,56.8 530.5,56.2 C525.2,55.6 521.1,56.9 515.8,58.5 C510.5,60.1 506.4,63.3 501.1,65.3 C495.8,67.3 491.6,68.5 486.3,69.7 C481.0,70.9 476.9,72.2 471.6,71.7 C466.3,71.2 462.1,68.8 456.8,66.9 C451.5,65.0 447.4,62.3 442.1,61.1 C436.8,59.9 432.7,59.3 427.4,60.5 C422.1,61.7 417.9,64.2 412.6,67.6 C407.3,71.0 403.2,75.5 397.9,79.2 C392.6,82.9 388.5,86.7 383.2,88.4 C377.9,90.1 373.7,89.7 368.4,88.5 C363.1,87.3 359.0,84.6 353.7,82 C348.4,79.4 344.2,76.1 338.9,74.3 C333.6,72.5 326.8,72.3 324.2,71.8 Z" fill="url(#p-band)"/>
+                              <line class="chart__stockout" x1="501.1" y1="45" x2="501.1" y2="200"/>
+                              <path class="chart__line chart__line--fc" d="M324.2,67.8 C326.8,68.0 333.6,67.6 338.9,68.9 C344.2,70.3 348.4,73.2 353.7,75.3 C359.0,77.4 363.1,79.8 368.4,80.5 C373.7,81.2 377.9,81.2 383.2,79 C388.5,76.8 392.6,72.6 397.9,68.4 C403.2,64.2 407.3,59.4 412.6,55.5 C417.9,51.6 422.1,48.7 427.4,47 C432.7,45.3 436.8,45.6 442.1,46.3 C447.4,47.0 451.5,49.4 456.8,50.8 C462.1,52.2 466.3,54.2 471.6,54.2 C476.9,54.2 481.0,52.4 486.3,50.8 C491.6,49.2 495.8,47.6 501.1,45.1 C506.4,42.6 510.5,39.1 515.8,37 C521.1,34.9 525.2,33.2 530.5,33.3 C535.8,33.4 540.0,35.0 545.3,37.4 C550.6,39.8 557.4,45.1 560,46.8"/>
+                            </g>
+                          </svg>
+                          <span class="chart__now" style="left:57.9%">Today</span>
+                          <span class="chart__dot chart__dot--today" style="left:57.9%;top:33.9%"></span>
+                          <span class="chart__dot chart__dot--out" style="left:89.5%;top:22.55%"></span>
+                          <span class="chart__tip" style="left:89.5%;top:62%"><b>28 Dec</b>Projected stockout</span>
+                        </div>
+                        <div class="mock__axis" aria-hidden="true">
+                          <span style="left:0%">24 Nov</span>
+                          <span style="left:21%">2 Dec</span>
+                          <span style="left:39.5%">9 Dec</span>
+                          <span style="left:76.3%">23 Dec</span>
+                          <span style="left:100%">1 Jan</span>
+                        </div>
+                      </div>
+
+                      <div class="mock__cards">
+                        <div class="stock stock--warn">
+                          <p class="stock__name">Linen Overshirt</p>
+                          <p class="stock__num">212 <small>units</small></p>
+                          <div class="stock__meter"><i style="width:38%"></i></div>
+                          <p class="stock__meta"><span>12 days cover</span><b>Reorder by Fri</b></p>
+                        </div>
+                        <div class="stock stock--crit">
+                          <p class="stock__name">Ceramic Pour-Over</p>
+                          <p class="stock__num">38 <small>units</small></p>
+                          <div class="stock__meter"><i style="width:12%"></i></div>
+                          <p class="stock__meta"><span>4 days cover</span><b>PO sent</b></p>
+                        </div>
+                        <div class="stock stock--ok">
+                          <p class="stock__name">Merino Beanie</p>
+                          <p class="stock__num">940 <small>units</small></p>
+                          <div class="stock__meter"><i style="width:84%"></i></div>
+                          <p class="stock__meta"><span>61 days cover</span><b>Healthy</b></p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mock__alert">
+                  <span class="mock__alert-icon"><svg viewBox="0 0 24 24"><path d="M12 4a5.5 5.5 0 0 0-5.5 5.5V13L5 16h14l-1.5-3V9.5A5.5 5.5 0 0 0 12 4zM10 19a2.2 2.2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
+                  <span class="mock__alert-text">
+                    <b>Restock alert <span>· now</span></b>
+                    Reorder <strong>180 × Linen Overshirt, Sand / M</strong> by Fri 18 Dec. Lead time 9 days.
+                  </span>
+                  <span class="mock__alert-cta">Review PO</span>
+                </div>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LOGOS ============ -->
+    <section class="logos" aria-labelledby="logos-title">
+      <div class="container">
+        <div class="logos__head" data-reveal>
+          <h2 class="logos__title" id="logos-title">Keeping shelves full at 1,200+ independent brands</h2>
+          <p class="logos__meta">Avg. catalogue 380 SKUs · 31 countries</p>
+        </div>
+        <ul class="logos__row" data-reveal-group>
+          <li>
+            <svg viewBox="0 0 170 40" role="img" aria-labelledby="lg1"><title id="lg1">Northloom</title>
+              <path d="M8 30 L18 10 L28 30 Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M13 30 L18 20 L23 30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+              <text x="38" y="28" class="wm wm--serif">Northloom</text>
+            </svg>
+            <span class="logos__note">Textiles · 214 SKUs</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 170 40" role="img" aria-labelledby="lg2"><title id="lg2">Saltwick Supply Co.</title>
+              <path d="M6 16c4-4 8-4 12 0s8 4 12 0M6 25c4-4 8-4 12 0s8 4 12 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+              <text x="40" y="27" class="wm wm--wide">SALTWICK</text>
+            </svg>
+            <span class="logos__note">Outdoor · 1,140 SKUs</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 170 40" role="img" aria-labelledby="lg3"><title id="lg3">Kindred Clay</title>
+              <circle cx="18" cy="20" r="10" fill="currentColor"/><circle cx="18" cy="20" r="4" class="logo-hole"/>
+              <text x="36" y="27" class="wm wm--round">kindred clay</text>
+            </svg>
+            <span class="logos__note">Ceramics · 340 SKUs</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 170 40" role="img" aria-labelledby="lg4"><title id="lg4">Oddbird Coffee</title>
+              <path d="M6 24c6-10 14-10 18-2 3-6 8-8 12-6-5 1-8 5-9 10-6 4-15 4-21-2z" fill="currentColor"/>
+              <text x="44" y="28" class="wm wm--italic">Oddbird</text>
+            </svg>
+            <span class="logos__note">Coffee · 96 SKUs</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 170 40" role="img" aria-labelledby="lg5"><title id="lg5">Fernhaven</title>
+              <path d="M18 32 V9 M18 14l-7-4 M18 14l7-4 M18 20l-8-4 M18 20l8-4 M18 26l-6-3 M18 26l6-3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+              <text x="34" y="27" class="wm wm--mono">FERNHAVEN</text>
+            </svg>
+            <span class="logos__note">Plants · 520 SKUs</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 170 40" role="img" aria-labelledby="lg6"><title id="lg6">Paloma &amp; Pine</title>
+              <rect x="6" y="9" width="22" height="22" rx="4" fill="none" stroke="currentColor" stroke-width="2.4"/><text x="17" y="24" text-anchor="middle" class="wm wm--mono-sm">P&amp;P</text>
+              <text x="36" y="27" class="wm wm--serif-sm">Paloma &amp; Pine</text>
+            </svg>
+            <span class="logos__note">Apparel · 780 SKUs</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES (editorial index) ============ -->
+    <section class="section features" id="features" aria-labelledby="features-title">
+      <div class="container features__grid">
+        <header class="features__head">
+          <p class="eyebrow" data-reveal>Features</p>
+          <h2 class="section-title" id="features-title" data-split>Everything you need to stay in stock. <span class="muted">Nothing you don’t.</span></h2>
+          <p class="section-lede" data-reveal>Tidemark replaces the reorder spreadsheet with forecasts you can check and alerts that arrive while there’s still time to act.</p>
+
+          <div class="spec" data-reveal aria-hidden="true">
+            <div class="spec__top"><span>Weekly units · Overshirt</span><span class="spec__fc">Next 4 wks ±6%</span></div>
+            <div class="spec__bars">
+              <i style="--h:.34"></i><i style="--h:.46"></i><i style="--h:.40"></i><i style="--h:.58"></i><i style="--h:.52"></i><i style="--h:.66"></i><i style="--h:.61"></i>
+              <i class="is-fc" style="--h:.72"></i><i class="is-fc" style="--h:.84"></i><i class="is-fc" style="--h:.78"></i><i class="is-fc" style="--h:.92"></i>
+            </div>
+            <div class="spec__axis"><span>Oct</span><span>Nov</span><span>Dec</span><span>Jan</span></div>
+          </div>
+        </header>
+
+        <ol class="index">
+          <li class="index__row" data-reveal>
+            <svg class="index__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 17.5l5-5.5 3.5 3 6.5-7.5" class="ic"/><path d="M3.5 20.5h17" class="ic"/><circle cx="18.5" cy="7.5" r="1.9" class="ic-dot"/></svg>
+            <h3 class="index__title">Forecasts for every variant</h3>
+            <p class="index__text">Each size and colour gets its own 60-day forecast, rebuilt every night. Confidence bands show how sure each number is, so you know when to trust it and when to check.</p>
+            <p class="index__tag">60-day horizon</p>
+          </li>
+          <li class="index__row" data-reveal>
+            <svg class="index__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5a5.5 5.5 0 0 0-5.5 5.5v3.5L5 15.5h14l-1.5-3V9A5.5 5.5 0 0 0 12 3.5zM10 18.5a2.2 2.2 0 0 0 4 0" class="ic"/><circle cx="17.5" cy="5" r="1.9" class="ic-dot"/></svg>
+            <h3 class="index__title">Restock alerts that arrive early</h3>
+            <p class="index__text">A message in Slack, email or SMS when a SKU nears its reorder point, with the quantity to order and the last safe day to order it.</p>
+            <p class="index__tag">Slack · Email · SMS</p>
+          </li>
+          <li class="index__row" data-reveal>
+            <svg class="index__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15" rx="2.5" class="ic"/><path d="M3.5 10h17M8 3v4M16 3v4" class="ic"/><circle cx="15.5" cy="15" r="1.9" class="ic-dot"/></svg>
+            <h3 class="index__title">Promo and season aware</h3>
+            <p class="index__text">Put a sale, a launch or a creator drop on the calendar. Tidemark applies the lift from your last similar event before the spike arrives.</p>
+            <p class="index__tag">Learns from past promos</p>
+          </li>
+          <li class="index__row" data-reveal>
+            <svg class="index__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 16.5h11V6H3zM14 9.5h4l3 3.5v3.5h-7" class="ic"/><circle cx="7" cy="17.5" r="1.9" class="ic ic--knock"/><circle cx="17.5" cy="17.5" r="1.9" class="ic-dot"/></svg>
+            <h3 class="index__title">Supplier lead times built in</h3>
+            <p class="index__text">Set lead time, minimum order and pack size per supplier. Alerts leave enough runway for a six-week ocean shipment, not just next-day courier.</p>
+            <p class="index__tag">Per-supplier MOQs</p>
+          </li>
+          <li class="index__row" data-reveal>
+            <svg class="index__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3.5h8.5L19 8v12.5H6z" class="ic"/><path d="M14 3.5V8h5M9 12.5h7M9 16h4" class="ic"/><circle cx="16.5" cy="16" r="1.9" class="ic-dot"/></svg>
+            <h3 class="index__title">One-click purchase orders</h3>
+            <p class="index__text">Turn a recommendation into a draft PO and send it to your supplier as a PDF or CSV. Most teams cut Monday planning from an hour to ten minutes.</p>
+            <p class="index__tag">PDF · CSV · Email</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS (horizontal rail on desktop) ============ -->
+    <section class="section how" id="how" aria-labelledby="how-title">
+      <div class="how__bg" aria-hidden="true"></div>
+      <div class="how__viewport">
+        <div class="how__track">
+          <div class="how__panel how__panel--intro">
+            <p class="eyebrow eyebrow--light">How it works</p>
+            <h2 class="how__title" id="how-title">From connected store to first alert in a day.</h2>
+            <p class="how__lede">No spreadsheets to clean and no data team. Three steps, most of which happen while you sleep.</p>
+            <p class="how__hint" aria-hidden="true"><span></span>Keep scrolling</p>
+          </div>
+
+          <ol class="how__steps">
+            <li class="how__panel how__step">
+              <span class="how__num" aria-hidden="true">01</span>
+              <div class="how__art" aria-hidden="true">
+                <svg viewBox="0 0 200 110">
+                  <rect x="18" y="30" width="56" height="50" rx="12" class="art-fill"/>
+                  <path d="M34 48h24l-3 18H37z" class="art-stroke"/><path d="M40 48v-4a6 6 0 0 1 12 0v4" class="art-stroke"/>
+                  <rect x="126" y="30" width="56" height="50" rx="12" class="art-fill art-fill--tide"/>
+                  <path d="M138 58c4-4 8-4 12 0s8 4 12 0 6-3 6-3M138 66c4-4 8-4 12 0s8 4 12 0 6-3 6-3" class="art-stroke"/><circle cx="164" cy="44" r="4" fill="#FF6B3D"/>
+                  <path d="M80 55h40" class="art-dash"/><circle cx="100" cy="55" r="7" fill="#FF6B3D"/>
+                </svg>
+              </div>
+              <p class="how__meta">Step 01 <span>≈ 4 minutes</span></p>
+              <h3 class="how__step-title">Connect your store</h3>
+              <p class="how__text">Install from your platform’s app store in two clicks. Tidemark imports up to 24 months of orders, products and stock levels on its own.</p>
+            </li>
+            <li class="how__panel how__step">
+              <span class="how__num" aria-hidden="true">02</span>
+              <div class="how__art" aria-hidden="true">
+                <svg viewBox="0 0 200 110">
+                  <path d="M14 82 C40 82 46 60 70 62 S104 40 126 44 S160 22 186 24 L186 96 L14 96 Z" class="art-area"/>
+                  <path d="M14 82 C40 82 46 60 70 62 S104 40 126 44 S160 22 186 24" class="art-line"/>
+                  <circle cx="70" cy="62" r="4" class="art-node"/><circle cx="126" cy="44" r="4" class="art-node"/><circle cx="186" cy="24" r="5" fill="#FF6B3D"/>
+                  <path d="M14 96h172" class="art-base"/>
+                </svg>
+              </div>
+              <p class="how__meta">Step 02 <span>≈ 19 hours</span></p>
+              <h3 class="how__step-title">Tidemark learns your rhythm</h3>
+              <p class="how__text">Overnight it models every SKU’s trend, weekly pattern and seasonality, then refreshes the forecast every night at 02:00 your time.</p>
+            </li>
+            <li class="how__panel how__step">
+              <span class="how__num" aria-hidden="true">03</span>
+              <div class="how__art" aria-hidden="true">
+                <svg viewBox="0 0 200 110">
+                  <rect x="30" y="22" width="140" height="66" rx="14" class="art-fill"/>
+                  <circle cx="56" cy="55" r="13" fill="#FF6B3D"/>
+                  <path d="M56 47.5a5 5 0 0 0-5 5v3l-1.5 2.5h13L61 55.5v-3a5 5 0 0 0-5-5z" fill="none" stroke="#0E2422" stroke-width="1.6" stroke-linejoin="round"/>
+                  <rect x="78" y="44" width="70" height="7" rx="3.5" class="art-bar"/>
+                  <rect x="78" y="58" width="46" height="7" rx="3.5" class="art-bar art-bar--dim"/>
+                </svg>
+              </div>
+              <p class="how__meta">Step 03 <span>Every day after</span></p>
+              <h3 class="how__step-title">Restock before you run out</h3>
+              <p class="how__text">Prioritised alerts and a ready-to-send purchase order whenever a product drifts toward its reorder point. You approve; Tidemark does the maths.</p>
+            </li>
+          </ol>
+
+          <div class="how__panel how__panel--stats">
+            <p class="how__meta">After 90 days, the median Tidemark brand sees</p>
+            <dl class="stats">
+              <div class="stat"><dt>fewer stockouts on its top-50 SKUs</dt><dd><span data-count="71">71</span>%</dd></div>
+              <div class="stat"><dt>revenue recovered per year</dt><dd>$<span data-count="38">38</span>k</dd></div>
+              <div class="stat"><dt>less cash tied up in slow stock</dt><dd><span data-count="18">18</span>%</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+      <div class="how__progress" aria-hidden="true"><span></span></div>
+    </section>
+
+    <!-- ============ PRICING ============ -->
+    <section class="section pricing" id="pricing" aria-labelledby="pricing-title">
+      <div class="container">
+        <header class="split-head">
+          <div>
+            <p class="eyebrow" data-reveal>Pricing</p>
+            <h2 class="section-title" id="pricing-title" data-split>Priced by catalogue size, not by seat.</h2>
+          </div>
+          <div class="split-head__aside" data-reveal>
+            <p class="section-lede">Every plan starts with a 14-day trial and includes unlimited team members. Switch or cancel any time.</p>
+            <div class="billing">
+              <div class="billing__switch" role="group" aria-label="Billing period">
+                <span class="billing__thumb" aria-hidden="true"></span>
+                <button type="button" class="billing__opt" data-billing="monthly" aria-pressed="true">Monthly</button>
+                <button type="button" class="billing__opt" data-billing="yearly" aria-pressed="false">Yearly <span class="billing__save">−20%</span></button>
+              </div>
+              <p class="sr-only" id="billing-status" aria-live="polite"></p>
+            </div>
+          </div>
+        </header>
+
+        <div class="plans">
+          <article class="plan" data-reveal aria-labelledby="plan-starter">
+            <p class="plan__index">250 SKUs</p>
+            <h3 class="plan__name" id="plan-starter">Starter</h3>
+            <p class="plan__desc">For new brands still finding their bestsellers.</p>
+            <p class="plan__price">
+              <span class="plan__currency">$</span><span class="plan__amount" data-monthly="29" data-yearly="23">29</span><span class="plan__per">/ month</span>
+            </p>
+            <p class="plan__billed" data-monthly-note="Billed monthly" data-yearly-note="$276 billed yearly">Billed monthly</p>
+            <a class="btn btn--ghost btn--block" href="#get-started"><span class="btn__label">Start free trial<span class="sr-only"> on Starter</span></span></a>
+            <ul class="plan__list">
+              <li>Up to 250 SKUs</li>
+              <li>1 store</li>
+              <li>Nightly demand forecasts</li>
+              <li>Email restock alerts</li>
+              <li>12 months of history</li>
+            </ul>
+          </article>
+
+          <article class="plan plan--featured" data-reveal aria-labelledby="plan-growth">
+            <p class="plan__index">2,000 SKUs <span class="plan__badge">Most popular</span></p>
+            <h3 class="plan__name" id="plan-growth">Growth</h3>
+            <p class="plan__desc">For growing brands that can’t afford a stockout.</p>
+            <p class="plan__price">
+              <span class="plan__currency">$</span><span class="plan__amount" data-monthly="79" data-yearly="63">79</span><span class="plan__per">/ month</span>
+            </p>
+            <p class="plan__billed" data-monthly-note="Billed monthly" data-yearly-note="$756 billed yearly">Billed monthly</p>
+            <a class="btn btn--primary btn--block magnetic" href="#get-started"><span class="btn__label">Start free trial<span class="sr-only"> on Growth</span></span></a>
+            <ul class="plan__list">
+              <li>Up to 2,000 SKUs</li>
+              <li>3 stores or locations</li>
+              <li>Slack, SMS and email alerts</li>
+              <li>Promo and season planner</li>
+              <li>Draft purchase orders</li>
+            </ul>
+          </article>
+
+          <article class="plan" data-reveal aria-labelledby="plan-scale">
+            <p class="plan__index">Unlimited SKUs</p>
+            <h3 class="plan__name" id="plan-scale">Scale</h3>
+            <p class="plan__desc">For multi-channel teams with complex supply chains.</p>
+            <p class="plan__price">
+              <span class="plan__currency">$</span><span class="plan__amount" data-monthly="199" data-yearly="159">199</span><span class="plan__per">/ month</span>
+            </p>
+            <p class="plan__billed" data-monthly-note="Billed monthly" data-yearly-note="$1,908 billed yearly">Billed monthly</p>
+            <a class="btn btn--ghost btn--block" href="#get-started"><span class="btn__label">Start free trial<span class="sr-only"> on Scale</span></span></a>
+            <ul class="plan__list">
+              <li>Unlimited SKUs and locations</li>
+              <li>Multi-supplier lead times</li>
+              <li>API and webhook access</li>
+              <li>SSO and user roles</li>
+              <li>A named inventory analyst</li>
+            </ul>
+          </article>
+        </div>
+        <p class="pricing__note" data-reveal>Prices in USD, excluding tax. Over 10,000 SKUs? <a class="ulink" href="#get-started">Talk to us</a>.</p>
+      </div>
+    </section>
+
+    <!-- ============ TESTIMONIALS ============ -->
+    <section class="section quotes" aria-labelledby="quotes-title">
+      <div class="container">
+        <p class="eyebrow" data-reveal>Customer stories</p>
+        <h2 class="sr-only" id="quotes-title">Customer stories</h2>
+
+        <div class="quotes__grid">
+          <figure class="quote quote--lead" data-reveal>
+            <blockquote class="quote__text">
+              <p>“We used to find out we were sold out from angry DMs. This holiday season our pour-over kits stayed in stock the whole way through, and we reordered nine days earlier than gut feel would have.”</p>
+            </blockquote>
+            <figcaption class="quote__by">
+              <span class="avatar avatar--a" aria-hidden="true">MO</span>
+              <span class="quote__who"><b>Maya Okafor</b><span>Founder, Kindred Clay · Portland, OR</span></span>
+              <span class="quote__metric"><b>0</b> stockouts on top-20 SKUs since March</span>
+            </figcaption>
+          </figure>
+
+          <div class="quotes__side">
+            <figure class="quote" data-reveal>
+              <blockquote class="quote__text">
+                <p>“The promo planner landed within 5% of our actual Black Friday demand. First January in four years we weren’t sitting on dead stock.”</p>
+              </blockquote>
+              <figcaption class="quote__by">
+                <span class="avatar avatar--b" aria-hidden="true">DR</span>
+                <span class="quote__who"><b>Daniel Reyes</b><span>Head of Operations, Saltwick · Halifax, NS</span></span>
+                <span class="quote__metric"><b>−22%</b> excess inventory</span>
+              </figcaption>
+            </figure>
+            <figure class="quote" data-reveal>
+              <blockquote class="quote__text">
+                <p>“It replaced a spreadsheet only one person understood. Our Monday planning call went from ninety minutes to ten.”</p>
+              </blockquote>
+              <figcaption class="quote__by">
+                <span class="avatar avatar--c" aria-hidden="true">PN</span>
+                <span class="quote__who"><b>Priya Natarajan</b><span>Co-founder, Oddbird Coffee · Leeds, UK</span></span>
+                <span class="quote__metric"><b>6 hrs</b> saved every week</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="container faq__grid">
+        <header class="faq__head">
+          <p class="eyebrow" data-reveal>FAQ</p>
+          <h2 class="section-title" id="faq-title" data-split>Questions, answered.</h2>
+          <p class="section-lede" data-reveal>Something else on your mind? A real person replies within four working hours. <a class="ulink" href="#get-started">Get in touch</a></p>
+        </header>
+
+        <div class="accordion" data-reveal>
+          <div class="accordion__item">
+            <h3 class="accordion__heading">
+              <button type="button" class="accordion__trigger" id="faq-q1" aria-expanded="false" aria-controls="faq-a1">
+                <span>Which platforms does Tidemark work with?</span>
+                <span class="accordion__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="accordion__panel" id="faq-a1" role="region" aria-labelledby="faq-q1">
+              <div class="accordion__inner"><p>Shopify and Shopify Plus, WooCommerce and BigCommerce are fully supported. Marketplace inventory sync is in beta. If you sell across several channels, Tidemark combines them into one forecast per SKU.</p></div>
+            </div>
+          </div>
+          <div class="accordion__item">
+            <h3 class="accordion__heading">
+              <button type="button" class="accordion__trigger" id="faq-q2" aria-expanded="false" aria-controls="faq-a2">
+                <span>How accurate are the forecasts?</span>
+                <span class="accordion__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="accordion__panel" id="faq-a2" role="region" aria-labelledby="faq-q2">
+              <div class="accordion__inner"><p>Most brands see 90–95% accuracy at the SKU-week level after the first 30 days. Every forecast comes with a confidence band, so you can see when a number is solid and when it deserves a second look.</p></div>
+            </div>
+          </div>
+          <div class="accordion__item">
+            <h3 class="accordion__heading">
+              <button type="button" class="accordion__trigger" id="faq-q3" aria-expanded="false" aria-controls="faq-a3">
+                <span>Do I need a lot of sales history?</span>
+                <span class="accordion__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="accordion__panel" id="faq-a3" role="region" aria-labelledby="faq-q3">
+              <div class="accordion__inner"><p>Three months is enough to start. For brand-new products, Tidemark borrows patterns from similar items in your catalogue until it has enough data of its own.</p></div>
+            </div>
+          </div>
+          <div class="accordion__item">
+            <h3 class="accordion__heading">
+              <button type="button" class="accordion__trigger" id="faq-q4" aria-expanded="false" aria-controls="faq-a4">
+                <span>Can I set different lead times for each supplier?</span>
+                <span class="accordion__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="accordion__panel" id="faq-a4" role="region" aria-labelledby="faq-q4">
+              <div class="accordion__inner"><p>Yes. Add lead times, minimum order quantities and pack sizes per supplier. Alerts and purchase orders take all three into account, so recommended quantities are always orderable.</p></div>
+            </div>
+          </div>
+          <div class="accordion__item">
+            <h3 class="accordion__heading">
+              <button type="button" class="accordion__trigger" id="faq-q5" aria-expanded="false" aria-controls="faq-a5">
+                <span>What happens when my free trial ends?</span>
+                <span class="accordion__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="accordion__panel" id="faq-a5" role="region" aria-labelledby="faq-q5">
+              <div class="accordion__inner"><p>You pick a plan, or simply walk away. We never ask for a card up front and nothing is charged automatically. Your forecasts stay available for 30 days in case you change your mind.</p></div>
+            </div>
+          </div>
+          <div class="accordion__item">
+            <h3 class="accordion__heading">
+              <button type="button" class="accordion__trigger" id="faq-q6" aria-expanded="false" aria-controls="faq-a6">
+                <span>Is my store data secure?</span>
+                <span class="accordion__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="accordion__panel" id="faq-a6" role="region" aria-labelledby="faq-q6">
+              <div class="accordion__inner"><p>Tidemark only requests read access to orders, products and inventory. Data is encrypted in transit and at rest, and if you disconnect, everything is deleted within 30 days.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FINAL CTA ============ -->
+    <section class="section cta" id="get-started" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta__panel" data-reveal>
+          <div class="cta__bg" aria-hidden="true"></div>
+          <div class="cta__copy">
+            <p class="eyebrow eyebrow--light">Start today</p>
+            <h2 class="cta__title" id="cta-title" data-split>See your next stockout <em>before</em> it happens.</h2>
+            <p class="cta__lede">Connect your store this afternoon and read your first forecasts with tomorrow’s coffee.</p>
+          </div>
+
+          <div class="cta__form-wrap">
+            <form class="signup" id="signup" novalidate>
+              <label class="signup__label" for="email">Work email</label>
+              <div class="signup__row">
+                <input class="signup__input" type="email" id="email" name="email" autocomplete="email" inputmode="email" placeholder="you@yourbrand.com" aria-describedby="email-hint" required>
+                <button class="btn btn--primary btn--lg signup__btn" type="submit">
+                  <span class="btn__label signup__btn-label">Start free trial</span>
+                  <span class="spinner" aria-hidden="true"></span>
+                </button>
+              </div>
+              <p class="signup__error" id="email-error" hidden></p>
+              <p class="signup__hint" id="email-hint">14 days free, no credit card. Demo form: nothing is sent or stored.</p>
+            </form>
+
+            <div class="signup-success" id="signup-success" role="status" tabindex="-1" hidden>
+              <span class="signup-success__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <div>
+                <p class="signup-success__title">That’s the flow.</p>
+                <p class="signup-success__text">On a live site, a setup link would go to <b class="signup-success__email"></b>. This is a portfolio demo, so nothing was sent or stored.</p>
+                <button type="button" class="link-btn" id="signup-reset">Use a different email</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a class="brand brand--footer" href="#top" aria-label="Tidemark, back to top">
+            <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+              <rect width="32" height="32" rx="9" fill="currentColor"/>
+              <circle cx="22" cy="10" r="3.6" fill="#FF6B3D"/>
+              <path d="M6 17.5c2.7-2.6 5.3-2.6 8 0s5.3 2.6 8 0 4-1.9 4-1.9M6 23.5c2.7-2.6 5.3-2.6 8 0s5.3 2.6 8 0 4-1.9 4-1.9" fill="none" stroke="#0B201E" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+            <span class="brand__name">Tidemark</span>
+          </a>
+          <p class="footer__tagline">Demand forecasting and restock alerts for independent e-commerce brands.</p>
+        </div>
+
+        <nav class="footer__nav" aria-label="Footer">
+          <div>
+            <h2 class="footer__heading">Product</h2>
+            <ul>
+              <li><a class="ulink" href="#features">Features</a></li>
+              <li><a class="ulink" href="#how">How it works</a></li>
+              <li><a class="ulink" href="#pricing">Pricing</a></li>
+              <li><a class="ulink" href="#faq">FAQ</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="footer__heading">Company</h2>
+            <ul>
+              <li><a class="ulink" href="#top">About</a></li>
+              <li><a class="ulink" href="#top">Careers</a></li>
+              <li><a class="ulink" href="#get-started">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="footer__heading">Resources</h2>
+            <ul>
+              <li><a class="ulink" href="#top">Help centre</a></li>
+              <li><a class="ulink" href="#top">Reorder point guide</a></li>
+              <li><a class="ulink" href="#top">System status</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <p class="footer__giant" aria-hidden="true"><span>Tidemark</span></p>
+
+      <div class="footer__bottom">
+        <p>© 2026 Tidemark. All rights reserved.</p>
+        <p class="footer__disclaimer">Portfolio concept — Tidemark is a fictional product.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <!-- Motion layer (progressive enhancement). If any library fails to load, the page stays fully static. -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" onerror="window.__tmNoMotion()"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" onerror="window.__tmNoMotion()"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" onerror="window.__tmNoMotion()"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" onerror="window.__tmNoMotion()"></script>
+  <script src="motion.js"></script>
+</body>
+</html>

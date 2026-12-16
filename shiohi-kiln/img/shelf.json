@@ -1,0 +1,37 @@
+{
+ "shio": {
+  "w_cm": 14.27,
+  "h_cm": 32.74,
+  "foot_cm": 1.4,
+  "real_h": 28,
+  "pot_w_cm": 11.1
+ },
+ "nagi": {
+  "w_cm": 15.15,
+  "h_cm": 13.9,
+  "foot_cm": 1.4,
+  "real_h": 10,
+  "pot_w_cm": 11.9
+ },
+ "iso": {
+  "w_cm": 10.12,
+  "h_cm": 20.89,
+  "foot_cm": 1.4,
+  "real_h": 17,
+  "pot_w_cm": 6.9
+ },
+ "suna": {
+  "w_cm": 20.72,
+  "h_cm": 24.91,
+  "foot_cm": 1.4,
+  "real_h": 21,
+  "pot_w_cm": 17.5
+ },
+ "mio": {
+  "w_cm": 8.61,
+  "h_cm": 10.4,
+  "foot_cm": 1.4,
+  "real_h": 6.5,
+  "pot_w_cm": 5.4
+ }
+}

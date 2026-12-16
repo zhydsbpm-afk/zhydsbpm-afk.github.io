@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Halden H1 — Over-ear headphones made to be taken apart</title>
+<meta name="description" content="Halden H1: over-ear noise-cancelling headphones built from 41 replaceable parts, held by twelve T5 screws. 286 g, 42 hours. Portfolio concept, fictional product.">
+<meta name="theme-color" content="#B9B4AD">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Halden H1 — Made to be taken apart">
+<meta property="og:description" content="Forty-one parts, every one replaceable with a single screwdriver. Portfolio concept, fictional product.">
+<!-- og:image is relative here; make it absolute (https://<domain>/img/og.jpg) on deploy -->
+<meta property="og:image" content="https://zhydsbpm-afk.github.io/halden/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Halden H1 page: the headline “Made to be taken apart.” beside the graphite headphones">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231C1B19'/%3E%3Cpath d='M18 40V30a14 14 0 0 1 28 0v10' fill='none' stroke='%23E3E0DB' stroke-width='4'/%3E%3Crect x='14' y='36' width='9' height='14' rx='3' fill='%23E3E0DB'/%3E%3Crect x='41' y='36' width='9' height='14' rx='3' fill='%23E3E0DB'/%3E%3C/svg%3E">
+
+<script>
+  /* Mode before first paint. No JS = static flow. ?static=1 or reduced motion = the same static
+     flow. Otherwise the scroll story; it falls back to static if it hasn't started within 8 s. */
+  (function (d) {
+    var q = location.search;
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var stat = /[?&]static=1/.test(q) || reduce;
+    d.className = d.className.replace('no-js', 'js') + (stat ? ' is-static' : ' is-scrub');
+    if (!stat) setTimeout(function () {
+      if (!d.classList.contains('scrub-ready')) {
+        d.classList.replace('is-scrub', 'is-static'); d.classList.add('scrub-failed');
+        d.dispatchEvent(new Event('scrubfailed'));
+      }
+    }, 8000);
+  })(document.documentElement);
+</script>
+
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<!--
+  Type
+  Supreme (display + text): Fontshare, ITF Free Font License (FFL): free for personal and commercial
+    use, including websites. Served from Fontshare's API (self-hosting is also allowed).
+  Fragment Mono (spec numerals and units only): Google Fonts, SIL Open Font License 1.1.
+-->
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=supreme@400,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fragment+Mono&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="preload" as="image" href="img/hero-plate-1920.webp" imagesrcset="img/hero-plate-1280.webp 1280w, img/hero-plate-1920.webp 1920w, img/hero-plate-2720.webp 2720w" imagesizes="(max-width: 767px) 135vw, (min-aspect-ratio: 16/9) 100vw, 178vh" fetchpriority="high">
+  <meta property="og:url" content="https://zhydsbpm-afk.github.io/halden/">
+</head>
+
+<body>
+<a class="skip" href="#specs">Skip to specifications</a>
+
+<!-- finish picker state: radios first in the document so CSS (:has) can follow them everywhere -->
+<header class="nav" id="top">
+  <a class="brand" href="#main" aria-label="Halden, back to the top">
+    <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 21v-6a8 8 0 0 1 16 0v6" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="5.5" y="18" width="5" height="8" rx="1.6" fill="currentColor"/><rect x="21.5" y="18" width="5" height="8" rx="1.6" fill="currentColor"/></svg>
+    <span class="brand__name">Halden</span>
+  </a>
+  <nav class="nav__links" aria-label="Sections">
+    <a href="#profile" data-go="profile">Profile</a>
+    <a href="#materials" data-go="materials">Materials</a>
+    <a href="#anatomy" data-go="anatomy">Anatomy</a>
+    <a href="#finishes" data-go="finishes">Finishes</a>
+    <a href="#specs">Specs</a>
+  </nav>
+  <a class="nav__cta" href="#reserve">Reserve <span class="nav__price">€549</span></a>
+</header>
+
+<main id="main">
+  <!-- Scroll mode: .story is tall, .stage is sticky; every picture sits in one frame box (.frame),
+       so the backdrop never moves. Static mode (no JS, reduced motion, ?static=1): the same
+       markup flows as stills with copy. -->
+  <div class="story" id="story">
+    <div class="stage">
+      <div class="ext" aria-hidden="true"><i class="ext__t"></i><i class="ext__b"></i></div>
+
+      <div class="box">
+        <div class="frame">
+          <!-- hero layers -->
+          <img class="lyr lyr--plate" src="img/hero-plate-1920.webp"
+               srcset="img/hero-plate-1280.webp 1280w, img/hero-plate-1920.webp 1920w, img/hero-plate-2720.webp 2720w"
+               sizes="(max-width: 767px) 135vw, (min-aspect-ratio: 16/9) 100vw, 178vh"
+               width="2720" height="1530" alt="" fetchpriority="high" decoding="async">
+          <img class="lyr lyr--cut" src="img/hero-cut-659.webp"
+               srcset="img/hero-cut-423.webp 423w, img/hero-cut-659.webp 659w, img/hero-cut-941.webp 941w"
+               sizes="(max-width: 767px) 47vw, 39vw" width="941" height="1166" decoding="async"
+               alt="Halden H1 headphones in graphite, three-quarter view, floating above a warm grey floor">
+          <!-- frame player -->
+          <canvas class="lyr lyr--canvas" aria-hidden="true"></canvas>
+          <!-- hold stills: layered (plate + product cutouts), built and loaded by main.js from img/stills.json -->
+          <div class="lyr lyr--still" data-still="k2"></div>
+          <div class="lyr lyr--still" data-still="k3"></div>
+          <div class="lyr lyr--still" data-still="k4"></div>
+          <div class="lyr lyr--still lyr--finish" data-still="k6"></div>
+          <!-- leader lines (macro + exploded), frame coordinates -->
+          <svg class="leaders" aria-hidden="true"></svg>
+        </div>
+      </div>
+
+      <!-- Hero -->
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="hero__eyebrow">Halden H1<span class="hero__eyebrow-sep" aria-hidden="true"></span>over-ear, noise cancelling</p>
+        <h1 class="hero__title" id="hero-title">
+          <span class="hl hl--1">Made to be</span>
+          <span class="hl hl--2">taken apart.</span>
+        </h1>
+        <div class="hero__foot">
+          <p class="hero__lede">Forty-one parts, every one replaceable with a single T5 screwdriver. The pair you buy is the pair you keep.</p>
+          <p class="hero__meta"><span class="num">€549</span><span class="dot" aria-hidden="true"></span>first deliveries March 2027</p>
+        </div>
+        <p class="hero__cue" aria-hidden="true">Scroll to turn it</p>
+      </section>
+
+      <!-- Hold 1: the side profile -->
+      <article class="ch ch--profile" id="profile" aria-labelledby="ch-profile">
+        <figure class="ch__still"><img src="img/k2-1920.webp" srcset="img/k2-1280.webp 1280w, img/k2-1920.webp 1920w" sizes="100vw" width="1920" height="1080" loading="lazy" decoding="async" alt="The H1 seen exactly from the side: a slim headband above one round, flat ear cup"></figure>
+        <div class="ch__copy">
+          <p class="kicker">Profile</p>
+          <h2 class="ch__title" id="ch-profile">34&nbsp;mm from cushion to&nbsp;cap.</h2>
+          <p class="ch__body">The battery and the board sit inside the cap, not in a bulge behind the ear, so the cup stays thin and close to the head. Each yoke swivels 90° to lie flat and tilts 12° to follow the jaw; the band extends 38&nbsp;mm a side in eleven detents.</p>
+          <dl class="facts">
+            <div><dt>Weight</dt><dd class="num">286&nbsp;g</dd></div>
+            <div><dt>Clamp</dt><dd class="num">4.1&nbsp;N</dd></div>
+            <div><dt>Head size</dt><dd class="num">52–64&nbsp;cm</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <!-- Hold 2: the macro -->
+      <article class="ch ch--materials" id="materials" aria-labelledby="ch-materials">
+        <figure class="ch__still"><img src="img/k3-1920.webp" srcset="img/k3-1280.webp 1280w, img/k3-1920.webp 1920w" sizes="100vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Close-up of one ear cup: charcoal knit cushion, bead-blasted aluminium ring and flat cap, a row of microphone holes and two buttons"></figure>
+        <div class="ch__copy">
+          <p class="kicker">Materials</p>
+          <h2 class="ch__title" id="ch-materials">Knit where it touches you, metal where it takes the&nbsp;knocks.</h2>
+          <p class="ch__body">The cushion cover is a wool and polyester knit over 18&nbsp;mm of slow foam; it slides off and goes in a 30&nbsp;°C wash. The cup ring and cap are 6063 aluminium, bead-blasted and anodised to 15&nbsp;µm, so a scratch shows grey metal, not white plastic.</p>
+        </div>
+        <ol class="marks" data-set="macro" aria-label="Details of the ear cup">
+          <li class="mark" data-id="knit"><b>Knit cover</b><span>62&nbsp;% wool, washable at 30&nbsp;°C</span></li>
+          <li class="mark" data-id="mics"><b>Microphone ports</b><span>4 of the 8 microphones</span></li>
+          <li class="mark" data-id="keys"><b>Buttons</b><span>volume rocker, play and pause</span></li>
+          <li class="mark" data-id="cap"><b>Cap</b><span>anodised aluminium, 15&nbsp;µm</span></li>
+        </ol>
+      </article>
+
+      <!-- Hold 3: the exploded view -->
+      <article class="ch ch--anatomy" id="anatomy" aria-labelledby="ch-anatomy">
+        <figure class="ch__still"><img src="img/k4-1920.webp" srcset="img/k4-1280.webp 1280w, img/k4-1920.webp 1920w" sizes="100vw" width="1920" height="1080" loading="lazy" decoding="async" alt="The H1 in an exploded view: headband, spring-steel band, cushions, drivers, circuit boards and batteries spread out in a row"></figure>
+        <div class="ch__copy">
+          <p class="kicker">Anatomy</p>
+          <h2 class="ch__title" id="ch-anatomy">Every part, accounted&nbsp;for.</h2>
+          <p class="ch__body">Forty-one parts, each sold separately and numbered for life. Twelve T5 screws hold the whole pair together, and the screwdriver comes in the box.</p>
+        </div>
+        <ol class="marks" data-set="anatomy" aria-label="Parts of the H1">
+          <li class="mark" data-id="battery"><b>Battery</b><span>pouch cell in each cap, clips out</span></li>
+          <li class="mark" data-id="driver"><b>Driver</b><span>40&nbsp;mm, beryllium-coated dome</span></li>
+          <li class="mark" data-id="cushion"><b>Cushions</b><span>knit velour, memory foam</span></li>
+          <li class="mark" data-id="headband"><b>Headband</b><span>spring-steel core, felt pad</span></li>
+          <li class="mark" data-id="board"><b>Circuit board</b><span>ANC processor, Bluetooth 5.4</span></li>
+        </ol>
+      </article>
+
+      <!-- Hold 4: the front view + finish picker -->
+      <article class="ch ch--finishes" id="finishes" aria-labelledby="ch-finishes">
+        <figure class="ch__still ch__still--finish">
+          <img class="fin fin--graphite" src="img/k6-1920.webp" srcset="img/k6-1280.webp 1280w, img/k6-1920.webp 1920w" sizes="100vw" width="1920" height="1080" loading="lazy" decoding="async" alt="The H1 from the front in graphite">
+          <img class="fin fin--sand" src="img/k6-sand-1920.webp" srcset="img/k6-sand-1280.webp 1280w, img/k6-sand-1920.webp 1920w" sizes="100vw" width="1920" height="1080" loading="lazy" decoding="async" alt="The H1 from the front in sand: pale aluminium, oat-coloured knit">
+          <img class="fin fin--sage" src="img/k6-sage-1920.webp" srcset="img/k6-sage-1280.webp 1280w, img/k6-sage-1920.webp 1920w" sizes="100vw" width="1920" height="1080" loading="lazy" decoding="async" alt="The H1 from the front in sage: grey-green aluminium and knit">
+        </figure>
+        <div class="ch__copy">
+          <p class="kicker">Finishes</p>
+          <h2 class="ch__title" id="ch-finishes">Three finishes, the same forty-one&nbsp;parts.</h2>
+          <fieldset class="picker">
+            <legend class="vh">Finish</legend>
+            <label class="picker__opt"><input type="radio" name="finish" value="graphite" id="fin-graphite" checked><i class="sw sw--graphite" aria-hidden="true"></i><span>Graphite</span></label>
+            <label class="picker__opt"><input type="radio" name="finish" value="sand" id="fin-sand"><i class="sw sw--sand" aria-hidden="true"></i><span>Sand</span></label>
+            <label class="picker__opt"><input type="radio" name="finish" value="sage" id="fin-sage"><i class="sw sw--sage" aria-hidden="true"></i><span>Sage</span></label>
+          </fieldset>
+          <p class="picker__note">
+            <span class="pn pn--graphite">Dark anodised aluminium, charcoal knit.</span>
+            <span class="pn pn--sand">Pale anodised aluminium, oat knit.</span>
+            <span class="pn pn--sage">Grey-green anodised aluminium, sage knit.</span>
+          </p>
+          <p class="ch__body">Cushions and headband pads fit every frame, so a Sage band on a Graphite pair is a €29 decision you can make in two years’ time.</p>
+        </div>
+      </article>
+
+      <!-- scroll-mode furniture -->
+      <div class="hud" aria-hidden="true">
+        <span class="hud__k">Yaw</span>
+        <span class="hud__v num"><b class="hud__n">35</b><span class="hud__u">°</span></span>
+        <span class="hud__bar"><i></i></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- After the pin -->
+  <section class="statement" id="repairs" aria-label="Repairs">
+    <p class="statement__text">Most headphones are thrown away for a worn cushion or a tired battery. On the H1, both are a <span class="hi">ninety-second job.</span></p>
+  </section>
+
+  <section class="ledger" aria-labelledby="ledger-title">
+    <div class="ledger__head">
+      <h2 class="sec__title" id="ledger-title">What a repair takes.</h2>
+      <p class="sec__lede">Every part has a number, a price and a fitting guide printed inside its box. These are the five jobs an owner is most likely to do.</p>
+    </div>
+    <table class="ledger__table">
+      <thead><tr><th scope="col">Part</th><th scope="col">Tool</th><th scope="col">Time</th><th scope="col">Price</th><th scope="col"><span class="vh">Part number</span>No.</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Ear cushions, pair</th><td>none, they clip</td><td class="num">0:40</td><td class="num">€49</td><td class="num">H1-03</td></tr>
+        <tr><th scope="row">Battery cell, one cup</th><td>T5, two screws</td><td class="num">1:30</td><td class="num">€39</td><td class="num">H1-11</td></tr>
+        <tr><th scope="row">Headband pad</th><td>none, magnetic</td><td class="num">0:30</td><td class="num">€29</td><td class="num">H1-02</td></tr>
+        <tr><th scope="row">Driver, 40&nbsp;mm</th><td>T5, four screws</td><td class="num">6:00</td><td class="num">€69</td><td class="num">H1-07</td></tr>
+        <tr><th scope="row">Main board</th><td>T5, two screws</td><td class="num">4:00</td><td class="num">€89</td><td class="num">H1-14</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="sound" id="sound" aria-labelledby="sound-title">
+    <h2 class="sec__title" id="sound-title">Quiet first, then loud enough.</h2>
+    <div class="sound__row">
+      <div class="stat"><p class="stat__n num">40<span>mm</span></p><p class="stat__t">A beryllium-coated dome on a cork-damped baffle. Response 5&nbsp;Hz to 40&nbsp;kHz, within ±3&nbsp;dB from 20&nbsp;Hz to 20&nbsp;kHz.</p></div>
+      <div class="stat"><p class="stat__n num">8<span>mics</span></p><p class="stat__t">Four per cup for adaptive hybrid noise cancelling, with a wind mode that stops the rumble on a bike.</p></div>
+      <div class="stat"><p class="stat__n num">42<span>h</span></p><p class="stat__t">With noise cancelling on; 60&nbsp;h with it off. Ten minutes on USB-C gives six hours.</p></div>
+    </div>
+  </section>
+
+  <section class="specs" id="specs" aria-labelledby="specs-title">
+    <div class="specs__head">
+      <h2 class="sec__title" id="specs-title">Specifications</h2>
+      <p class="sec__lede">Measured on our own rig. A measurement sheet for your serial number ships with every pair.</p>
+    </div>
+    <dl class="specs__list">
+      <div class="spec"><dt>Driver</dt><dd><span class="num">40&nbsp;mm</span> dynamic<small>Beryllium-coated dome, cork-damped baffle</small></dd></div>
+      <div class="spec"><dt>Frequency response</dt><dd><span class="num">5&nbsp;Hz – 40&nbsp;kHz</span><small>±3&nbsp;dB, 20&nbsp;Hz – 20&nbsp;kHz</small></dd></div>
+      <div class="spec"><dt>Impedance</dt><dd><span class="num">32&nbsp;Ω</span><small>Sensitivity 102&nbsp;dB SPL/mW</small></dd></div>
+      <div class="spec"><dt>Noise cancelling</dt><dd>Adaptive hybrid<small>Eight microphones, wind mode</small></dd></div>
+      <div class="spec"><dt>Battery</dt><dd><span class="num">42&nbsp;h</span><small>60&nbsp;h with noise cancelling off; user-replaceable cell</small></dd></div>
+      <div class="spec"><dt>Charging</dt><dd>USB-C<small>10&nbsp;min for 6&nbsp;h of playback</small></dd></div>
+      <div class="spec"><dt>Connection</dt><dd>Bluetooth&nbsp;5.4<small>Multipoint, LE Audio; LDAC, aptX Adaptive, AAC</small></dd></div>
+      <div class="spec"><dt>Wired</dt><dd>USB-C digital, 3.5&nbsp;mm<small>Lossless up to 24-bit / 96&nbsp;kHz</small></dd></div>
+      <div class="spec"><dt>Weight</dt><dd><span class="num">286&nbsp;g</span><small>Clamp force 4.1&nbsp;N</small></dd></div>
+      <div class="spec"><dt>Size</dt><dd><span class="num">34&nbsp;mm</span> cup depth<small>Band extends 38&nbsp;mm a side, 11 detents</small></dd></div>
+      <div class="spec"><dt>Materials</dt><dd>Aluminium, knit, cork<small>6063 aluminium anodised to 15&nbsp;µm; no adhesive in the cups</small></dd></div>
+      <div class="spec"><dt>Service</dt><dd><span class="num">41</span> replaceable parts<small>Twelve T5 screws; screwdriver included</small></dd></div>
+      <div class="spec"><dt>Warranty</dt><dd>Five years<small>Battery cells covered for three</small></dd></div>
+    </dl>
+  </section>
+
+  <section class="reserve" id="reserve" aria-labelledby="reserve-title">
+    <div class="reserve__lead">
+      <h2 class="reserve__title" id="reserve-title">The H1. Yours to&nbsp;keep.</h2>
+      <p class="reserve__sub">Reserve now; nothing is charged until your pair ships.</p>
+    </div>
+    <div class="reserve__box">
+      <figure class="reserve__pic" aria-hidden="true">
+        <img class="fin fin--graphite" src="img/k6-1280.webp" width="1280" height="720" alt="" loading="lazy" decoding="async">
+        <img class="fin fin--sand" src="img/k6-sand-1280.webp" width="1280" height="720" alt="" loading="lazy" decoding="async">
+        <img class="fin fin--sage" src="img/k6-sage-1280.webp" width="1280" height="720" alt="" loading="lazy" decoding="async">
+      </figure>
+      <div class="reserve__info">
+        <p class="reserve__name">Halden H1, <span class="rn rn--graphite">Graphite</span><span class="rn rn--sand">Sand</span><span class="rn rn--sage">Sage</span></p>
+        <p class="price num">€549</p>
+        <p class="reserve__chips" aria-label="Change finish">
+          <label for="fin-graphite" class="chip"><i class="sw sw--graphite" aria-hidden="true"></i>Graphite</label>
+          <label for="fin-sand" class="chip"><i class="sw sw--sand" aria-hidden="true"></i>Sand</label>
+          <label for="fin-sage" class="chip"><i class="sw sw--sage" aria-hidden="true"></i>Sage</label>
+        </p>
+        <ul class="reserve__terms">
+          <li><span class="num">March 2027</span> first deliveries, in order of reservation</li>
+          <li><span class="num">€0</span> today; charged when your pair ships</li>
+          <li>In the box: T5 screwdriver, USB-C cable, cloth case</li>
+        </ul>
+        <a class="btn" href="mailto:reserve@halden.example?subject=Reserve%20H1">Reserve a pair</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" id="foot">
+  <span class="foot__brand">Halden</span>
+  <p class="foot__concept">Portfolio concept — fictional product.</p>
+  <a class="foot__top" href="#main">Back to the top</a>
+</footer>
+
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js" crossorigin="anonymous"></script>
+<script defer src="js/main.js"></script>
+</body>
+</html>

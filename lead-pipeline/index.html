@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Lead Pipeline: from form to qualified lead in under 3 seconds</title>
+  <meta name="description" content="Interactive simulation of an n8n + Claude lead pipeline: webhook intake, validation, spam and duplicate filtering, AI qualification, Google Sheets, Slack alerts and tailored auto-replies. Ships as n8n workflow JSON and a Python service.">
+  <meta name="theme-color" content="#F5F3EE">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AI Lead Pipeline: from form to qualified lead in under 3 seconds">
+  <meta property="og:description" content="Watch a web-form lead get validated, scored by an LLM, logged, routed to Slack and answered, step by step. n8n workflow JSON + Python version included.">
+  <meta property="og:image" content="https://zhydsbpm-afk.github.io/lead-pipeline/assets/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314161B'/%3E%3Cpath d='M7 21h5l3-9 4 13 3-8h3' fill='none' stroke='%23F0763C' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <meta property="og:url" content="https://zhydsbpm-afk.github.io/lead-pipeline/">
+</head>
+<body>
+  <a class="skip" href="#demo">Skip to the demo</a>
+
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="#top" aria-label="Lead pipeline, back to top">
+        <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="5"/><path d="M5 15h3.5l2.2-6.5 3 9.5 2.2-6h3"/></svg>
+        <span class="brand__name">lead-pipeline</span>
+      </a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#demo">Demo</a>
+        <a href="#how">How it works</a>
+        <a href="#ship">n8n + Python</a>
+      </nav>
+      <span class="badge badge--sim" title="The AI step runs on transparent rules in your browser">Interactive simulation</span>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero__text">
+        <p class="eyebrow">Portfolio demo &middot; Lead automation&nbsp;&middot; <span class="nowrap">n8n + Claude</span></p>
+        <h1 id="hero-title">AI Lead Pipeline&nbsp;<span class="hero__dash">&mdash;</span> <span class="hero__sub">from form to qualified&nbsp;lead <span class="nowrap">in under 3 seconds</span></span></h1>
+        <p class="lede">Every inbound form lead is cleaned, checked for spam and duplicates, scored by an LLM, logged to Google Sheets, flagged in Slack when it is hot, and answered with an email written for its score band. Submit the form below and watch each&nbsp;step&nbsp;run.</p>
+        <p class="simnote"><strong>This page is an interactive simulation.</strong> It runs entirely in your browser: the AI step uses transparent scoring rules instead of a live model, and nothing you type is sent anywhere. The same rules, plus the real Claude call, ship in the n8n workflow JSON and the Python service.</p>
+      </div>
+      <dl class="spec" aria-label="Pipeline specification">
+        <div><dt>Trigger</dt><dd>Webhook &middot; <code>POST /lead-intake</code></dd></div>
+        <div><dt>Gate</dt><dd>Spam score + 24&nbsp;h dedupe, before any AI spend</dd></div>
+        <div><dt>Model</dt><dd><code>claude-haiku-5-5</code> &middot; JSON schema output</dd></div>
+        <div><dt>Outputs</dt><dd>Google Sheets &middot; Slack &middot; Gmail</dd></div>
+        <div><dt>Ships as</dt><dd>n8n workflow JSON &middot; Python service</dd></div>
+        <div><dt>Runtime</dt><dd>&asymp;2&ndash;3&nbsp;s per lead <span class="muted">(simulated)</span></dd></div>
+      </dl>
+    </section>
+
+    <section class="metrics wrap" aria-label="Session metrics">
+      <div class="metrics__grid">
+        <div class="metric"><span class="metric__label">Leads processed</span><span class="metric__value" id="m-processed">0</span></div>
+        <div class="metric"><span class="metric__label">Avg. pipeline time</span><span class="metric__value" id="m-avg">&ndash;</span></div>
+        <div class="metric"><span class="metric__label">Hot leads</span><span class="metric__value" id="m-hot">0</span></div>
+        <div class="metric"><span class="metric__label">Spam &amp; dupes blocked</span><span class="metric__value" id="m-blocked">0</span></div>
+        <div class="metric metric--action"><span class="metric__label">This session only</span><button type="button" class="btn btn--ghost btn--sm" id="reset">Reset</button></div>
+      </div>
+    </section>
+
+    <section class="demo wrap" id="demo" aria-labelledby="demo-title">
+      <div class="section-head">
+        <p class="section-head__index">01</p>
+        <div>
+          <h2 id="demo-title">Live run</h2>
+          <p class="section-head__note">Pick a sample lead or write your own. Samples fill the form and submit it.</p>
+        </div>
+      </div>
+
+      <div class="demo__grid">
+        <div class="demo__left">
+          <div class="samples" role="group" aria-labelledby="samples-label">
+            <span class="samples__label" id="samples-label">Sample leads</span>
+            <div class="samples__buttons">
+              <button type="button" class="chip" data-sample="hot">Hot lead</button>
+              <button type="button" class="chip" data-sample="warm">Warm lead</button>
+              <button type="button" class="chip" data-sample="low">Low-budget lead</button>
+              <button type="button" class="chip" data-sample="spam">Spam</button>
+            </div>
+            <p class="samples__hint">&ldquo;Spam&rdquo; also fills the hidden honeypot field, like a bot would.</p>
+          </div>
+
+          <div class="site" aria-label="Contact form on the fictional client website">
+            <div class="site__chrome" aria-hidden="true">
+              <span class="site__dots"><i></i><i></i><i></i></span>
+              <span class="site__url">northwind-signal.example/contact</span>
+            </div>
+            <div class="site__body">
+              <div class="ns-brand">
+                <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12.5"/><path d="M14 5.5 18.5 20 14 17 9.5 20z"/></svg>
+                <span>Northwind Signal</span>
+              </div>
+              <h3 class="site__title">Tell us what you&rsquo;d like to automate</h3>
+              <p class="site__sub">We reply within one business day.</p>
+
+              <form id="lead-form" class="form" novalidate>
+                <div class="field">
+                  <label for="f-name">Full name</label>
+                  <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+                  <p class="field__err" id="f-name-err" hidden>Add your name so we know who to reply to.</p>
+                </div>
+                <div class="field">
+                  <label for="f-email">Work email</label>
+                  <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="f-email-err">
+                  <p class="field__err" id="f-email-err" hidden>Add a work email, like name@company.com.</p>
+                </div>
+                <div class="field">
+                  <label for="f-phone">Phone <span class="opt">optional</span></label>
+                  <input id="f-phone" name="phone" type="tel" autocomplete="tel">
+                </div>
+                <div class="field">
+                  <label for="f-company">Company</label>
+                  <input id="f-company" name="company" type="text" autocomplete="organization">
+                </div>
+                <div class="field field--third">
+                  <label for="f-team">Team size</label>
+                  <select id="f-team" name="team_size">
+                    <option value="">Select</option>
+                    <option value="1-10">1&ndash;10</option>
+                    <option value="11-50">11&ndash;50</option>
+                    <option value="51-200">51&ndash;200</option>
+                    <option value="200+">200+</option>
+                  </select>
+                </div>
+                <div class="field field--third">
+                  <label for="f-budget">Budget</label>
+                  <select id="f-budget" name="budget">
+                    <option value="">Select</option>
+                    <option value="lt5k">Under $5k</option>
+                    <option value="5k-15k">$5k&ndash;$15k</option>
+                    <option value="15k-50k">$15k&ndash;$50k</option>
+                    <option value="50k+">$50k+</option>
+                    <option value="unsure">Not sure yet</option>
+                  </select>
+                </div>
+                <div class="field field--third">
+                  <label for="f-timeline">Timeline</label>
+                  <select id="f-timeline" name="timeline">
+                    <option value="">Select</option>
+                    <option value="asap">As soon as possible</option>
+                    <option value="1-3m">In 1&ndash;3 months</option>
+                    <option value="3-6m">In 3&ndash;6 months</option>
+                    <option value="exploring">Just exploring</option>
+                  </select>
+                </div>
+                <div class="field field--full">
+                  <label for="f-message">What would you like to automate?</label>
+                  <textarea id="f-message" name="message" rows="5" required aria-describedby="f-message-err"></textarea>
+                  <p class="field__err" id="f-message-err" hidden>Tell us in a sentence what you would like to automate.</p>
+                </div>
+                <div class="hp" aria-hidden="true">
+                  <label for="f-website">Website (leave empty)</label>
+                  <input id="f-website" name="website_url" type="text" tabindex="-1" autocomplete="off">
+                </div>
+                <div class="form__foot field--full">
+                  <button type="submit" class="btn btn--primary" id="submit">Send inquiry</button>
+                  <span class="form__endpoint"><span aria-hidden="true">&rarr;</span> POST /webhook/lead-intake</span>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="history">
+            <div class="history__head">
+              <h3 class="history__title">Session history</h3>
+              <span class="history__count" id="history-count">0 runs</span>
+            </div>
+            <ol class="history__list" id="history">
+              <li class="history__empty">No submissions yet. Try a sample lead, then send the same one twice to see the duplicate check.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="runlog" aria-labelledby="runlog-title">
+          <div class="runlog__head">
+            <div>
+              <h3 id="runlog-title" class="runlog__title">Run log</h3>
+              <p class="runlog__meta"><span id="run-id">No run yet</span><span class="sep" aria-hidden="true">/</span><span id="run-status">waiting for a submission</span></p>
+            </div>
+            <div class="runlog__total"><span class="runlog__total-label">Total</span><span id="run-total" class="runlog__total-value">&ndash;</span></div>
+          </div>
+          <p class="runlog__sim">Simulated n8n execution. Timings are modeled on typical API latencies.</p>
+          <p class="sr-only" id="announcer" aria-live="polite"></p>
+
+          <ol class="steps" id="steps">
+            <li class="step" data-step="webhook">
+              <div class="step__rail"><span class="step__index">01</span></div>
+              <div class="step__main">
+                <div class="step__head">
+                  <svg class="step__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 12.5a3 3 0 1 1 2.2-5M12.5 7.5a3 3 0 1 1-1 5.2M10 9.6 6 16h8"/></svg>
+                  <span class="step__name">Webhook received</span>
+                  <code class="step__type">webhook</code>
+                  <span class="step__status">queued</span>
+                  <span class="step__time"></span>
+                </div>
+                <div class="step__bar"><i></i></div>
+                <div class="step__body"></div>
+              </div>
+            </li>
+            <li class="step" data-step="clean">
+              <div class="step__rail"><span class="step__index">02</span></div>
+              <div class="step__main">
+                <div class="step__head">
+                  <svg class="step__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M5.5 10h9M8 15h4"/></svg>
+                  <span class="step__name">Clean, validate &amp; gate</span>
+                  <code class="step__type">code + if</code>
+                  <span class="step__status">queued</span>
+                  <span class="step__time"></span>
+                </div>
+                <div class="step__bar"><i></i></div>
+                <div class="step__body"></div>
+              </div>
+            </li>
+            <li class="step" data-step="ai">
+              <div class="step__rail"><span class="step__index">03</span></div>
+              <div class="step__main">
+                <div class="step__head">
+                  <svg class="step__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5v3M10 14.5v3M2.5 10h3M14.5 10h3M5 5l2 2M13 13l2 2M15 5l-2 2M7 13l-2 2"/><circle cx="10" cy="10" r="2.2"/></svg>
+                  <span class="step__name">AI qualification</span>
+                  <code class="step__type">httpRequest &rarr; Claude</code>
+                  <span class="step__status">queued</span>
+                  <span class="step__time"></span>
+                </div>
+                <div class="step__bar"><i></i></div>
+                <div class="step__body"></div>
+              </div>
+            </li>
+            <li class="step" data-step="sheet">
+              <div class="step__rail"><span class="step__index">04</span></div>
+              <div class="step__main">
+                <div class="step__head">
+                  <svg class="step__icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="1.5"/><path d="M3 8h14M3 12.5h14M8 3v14"/></svg>
+                  <span class="step__name">Append to Google Sheet</span>
+                  <code class="step__type">googleSheets</code>
+                  <span class="step__status">queued</span>
+                  <span class="step__time"></span>
+                </div>
+                <div class="step__bar"><i></i></div>
+                <div class="step__body"></div>
+              </div>
+            </li>
+            <li class="step" data-step="slack">
+              <div class="step__rail"><span class="step__index">05</span></div>
+              <div class="step__main">
+                <div class="step__head">
+                  <svg class="step__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3v14M13 3v14M3 7h14M3 13h14"/></svg>
+                  <span class="step__name">Slack alert if score &ge; 70</span>
+                  <code class="step__type">if + slack</code>
+                  <span class="step__status">queued</span>
+                  <span class="step__time"></span>
+                </div>
+                <div class="step__bar"><i></i></div>
+                <div class="step__body"></div>
+              </div>
+            </li>
+            <li class="step" data-step="email">
+              <div class="step__rail"><span class="step__index">06</span></div>
+              <div class="step__main">
+                <div class="step__head">
+                  <svg class="step__icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="1.5"/><path d="m3 5.5 7 5.5 7-5.5"/></svg>
+                  <span class="step__name">Personalized auto-reply</span>
+                  <code class="step__type">gmail</code>
+                  <span class="step__status">queued</span>
+                  <span class="step__time"></span>
+                </div>
+                <div class="step__bar"><i></i></div>
+                <div class="step__body"></div>
+              </div>
+            </li>
+            <li class="step" data-step="respond">
+              <div class="step__rail"><span class="step__index">07</span></div>
+              <div class="step__main">
+                <div class="step__head">
+                  <svg class="step__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4M8.5 5.5 4 10l4.5 4.5"/></svg>
+                  <span class="step__name">Respond to webhook</span>
+                  <code class="step__type">respondToWebhook</code>
+                  <span class="step__status">queued</span>
+                  <span class="step__time"></span>
+                </div>
+                <div class="step__bar"><i></i></div>
+                <div class="step__body"></div>
+              </div>
+            </li>
+          </ol>
+          <noscript><p class="runlog__noscript">The run log needs JavaScript. Everything else on this page, including the architecture and source files, works without it.</p></noscript>
+        </div>
+      </div>
+    </section>
+
+    <section class="how wrap" id="how" aria-labelledby="how-title">
+      <div class="section-head">
+        <p class="section-head__index">02</p>
+        <div>
+          <h2 id="how-title">How it works</h2>
+          <p class="section-head__note">The n8n workflow, node by node. The Python service implements the same graph as plain functions.</p>
+        </div>
+      </div>
+
+      <figure class="flow reveal">
+        <p class="flow__hint" aria-hidden="true"><span>Scroll sideways to follow all 11 nodes</span><svg viewBox="0 0 24 10"><path d="M0 5h22M17 1l5 4-5 4"/></svg></p>
+        <div class="flow__scroll" tabindex="0" role="img" aria-label="Workflow diagram: Webhook, Clean and Validate, IF spam or duplicate. If true: Respond dropped. If false: Claude qualify lead, Parse AI JSON, Google Sheets append, IF score at least 70. If true: Slack alert, then Gmail reply. If false: Gmail reply. Then Respond processed.">
+          <svg class="flow__svg" viewBox="0 60 1192 184" aria-hidden="true">
+            <defs>
+              <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 8 4 0 8z" class="flow__arrowhead"/></marker>
+            </defs>
+            <g class="flow__edges">
+              <path d="M112 200H140" marker-end="url(#arrow)"/>
+              <path d="M246 200H274" marker-end="url(#arrow)"/>
+              <path d="M380 200H408" marker-end="url(#arrow)"/>
+              <path d="M328 172V104H408" marker-end="url(#arrow)"/>
+              <path d="M514 200H542" marker-end="url(#arrow)"/>
+              <path d="M648 200H676" marker-end="url(#arrow)"/>
+              <path d="M782 200H810" marker-end="url(#arrow)"/>
+              <path d="M916 200H944" marker-end="url(#arrow)"/>
+              <path d="M864 172V104H944" marker-end="url(#arrow)"/>
+              <path d="M998 132V170" marker-end="url(#arrow)"/>
+              <path d="M1050 200H1078" marker-end="url(#arrow)"/>
+            </g>
+            <g class="flow__labels">
+              <text x="334" y="152">yes</text>
+              <text x="386" y="193">no</text>
+              <text x="870" y="152">yes</text>
+              <text x="922" y="193">no</text>
+            </g>
+            <g class="flow__nodes">
+              <g transform="translate(8 172)"><rect width="104" height="56" rx="6"/><text x="12" y="24" class="flow__t">Webhook</text><text x="12" y="42" class="flow__s">POST</text></g>
+              <g transform="translate(142 172)"><rect width="104" height="56" rx="6"/><text x="12" y="24" class="flow__t">Clean &amp;</text><text x="12" y="42" class="flow__t">Validate</text></g>
+              <g transform="translate(276 172)"><rect width="104" height="56" rx="6"/><text x="12" y="24" class="flow__t">IF spam or</text><text x="12" y="42" class="flow__t">duplicate</text></g>
+              <g transform="translate(410 76)" class="flow__node--drop"><rect width="104" height="56" rx="6"/><text x="12" y="24" class="flow__t">Respond:</text><text x="12" y="42" class="flow__t">Dropped</text></g>
+              <g transform="translate(410 172)" class="flow__node--ai"><rect width="104" height="56" rx="6"/><text x="12" y="24" class="flow__t">Claude:</text><text x="12" y="42" class="flow__s">qualify lead</text></g>
+              <g transform="translate(544 172)"><rect width="104" height="56" rx="6"/><text x="12" y="24" class="flow__t">Parse AI</text><text x="12" y="42" class="flow__t">JSON</text></g>
+              <g transform="translate(678 172)"><rect width="104" height="56" rx="6"/><text x="12" y="24" class="flow__t">Sheets:</text><text x="12" y="42" class="flow__t">Append row</text></g>
+              <g transform="translate(812 172)"><rect width="104" height="56" rx="6"/><text x="12" y="24" class="flow__t">IF score</text><text x="12" y="42" class="flow__t">&#8805; 70</text></g>
+              <g transform="translate(946 76)"><rect width="104" height="56" rx="6"/><text x="12" y="24" class="flow__t">Slack:</text><text x="12" y="42" class="flow__t">Alert sales</text></g>
+              <g transform="translate(946 172)"><rect width="104" height="56" rx="6"/><text x="12" y="24" class="flow__t">Gmail:</text><text x="12" y="42" class="flow__t">Send reply</text></g>
+              <g transform="translate(1080 172)"><rect width="104" height="56" rx="6"/><text x="12" y="24" class="flow__t">Respond:</text><text x="12" y="42" class="flow__t">Processed</text></g>
+            </g>
+          </svg>
+        </div>
+        <figcaption>11 working nodes. Spam and duplicates exit at node 3, before any tokens are spent. The Slack branch rejoins the Gmail node, so every real lead gets exactly one reply.</figcaption>
+      </figure>
+
+      <div class="how__grid">
+        <div class="panel reveal">
+          <h3 class="panel__title">Guardrails built in</h3>
+          <ul class="checks">
+            <li><strong>Untrusted input stays data.</strong> The lead goes to the model inside <code>&lt;lead&gt;</code> tags with an instruction never to follow text found there.</li>
+            <li><strong>Schema-constrained output.</strong> The request sets <code>output_config.format</code> to a JSON schema; the parse node still validates every enum and clamps the score to <span class="nowrap">0&ndash;100</span>.</li>
+            <li><strong>No lead is lost.</strong> Up to 3 attempts, then the rules score the lead and the row is flagged <code>needs_review</code> (refusal, timeout, truncated or invalid JSON).</li>
+            <li><strong>Spam never reaches the API.</strong> Honeypot, disposable domains, link and phrase checks run first, so bots cost nothing.</li>
+            <li><strong>One reply per person.</strong> Same contact + same message within 24&nbsp;h is dropped; a new message from a known contact is tagged <code>returning</code>.</li>
+            <li><strong>Escaped outputs.</strong> User text is escaped for Slack mrkdwn and rendered as text, never HTML.</li>
+          </ul>
+        </div>
+        <div class="panel reveal">
+          <h3 class="panel__title">What&rsquo;s real here, and what&rsquo;s simulated</h3>
+          <table class="truth">
+            <thead><tr><th scope="col">Part</th><th scope="col">On this page</th><th scope="col">In the workflow / service</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Cleaning, spam, dedupe</th><td><span class="tag tag--real">real</span> same rule file</td><td>Embedded in the n8n Code node; ported 1:1 to Python</td></tr>
+              <tr><th scope="row">AI qualification</th><td><span class="tag tag--sim">simulated</span> transparent rules</td><td>Claude <code>claude-haiku-5-5</code> via the Messages API</td></tr>
+              <tr><th scope="row">Sheet, Slack, Gmail</th><td><span class="tag tag--sim">preview</span> rendered locally</td><td>Google Sheets, Slack and Gmail nodes; Python uses an Apps Script URL, a Slack webhook and SMTP</td></tr>
+              <tr><th scope="row">Timings</th><td><span class="tag tag--sim">modeled</span> typical latencies</td><td>Real runs vary with the AI provider and n8n host</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="ship wrap" id="ship" aria-labelledby="ship-title">
+      <div class="section-head">
+        <p class="section-head__index">03</p>
+        <div>
+          <h2 id="ship-title">Two ways to ship it</h2>
+          <p class="section-head__note">Same rules, same prompt, same outputs. Pick the runtime the client already has.</p>
+        </div>
+      </div>
+      <div class="ship__grid">
+        <article class="panel reveal">
+          <p class="panel__kicker">No-code / low-code</p>
+          <h3 class="panel__title">n8n workflow JSON <span class="muted">(structure-validated)</span></h3>
+          <p>Webhook &rarr; Code &rarr; IF &rarr; HTTP Request (Anthropic) &rarr; Code &rarr; Google Sheets &rarr; IF &rarr; Slack &rarr; Gmail &rarr; Respond. Credentials are placeholders; pinned test data lets you run it from the editor.</p>
+          <pre class="code"><code><span class="c"># check structure, expressions, routes and Python parity</span>
+node n8n/validate.js
+<span class="c"># 50 checks, exit code 0</span></code></pre>
+          <p class="file"><code>n8n/lead-pipeline.workflow.json</code> &middot; <code>n8n/validate.js</code> &middot; <code>n8n/build.js</code></p>
+        </article>
+        <article class="panel reveal">
+          <p class="panel__kicker">Code</p>
+          <h3 class="panel__title">Python webhook service</h3>
+          <p>Standard library HTTP server with one function per step. The AI call uses the official Anthropic SDK; Sheets via an Apps Script URL (CSV fallback), Slack via incoming webhook, email via SMTP.</p>
+          <pre class="code"><code><span class="c"># 3 sample leads, AI and outputs mocked, no dependencies</span>
+python python/pipeline.py --dry-run
+<span class="c"># live webhook on 127.0.0.1:8787</span>
+python python/pipeline.py --serve</code></pre>
+          <p class="file"><code>python/pipeline.py</code></p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <p><strong>Portfolio concept &mdash; fictional company.</strong> Northwind Signal and every person in the samples are invented. This page is an interactive simulation: nothing you type leaves your browser.</p>
+      <p class="muted">Static HTML, CSS and vanilla JavaScript. No build step, no analytics.</p>
+    </div>
+  </footer>
+
+  <script src="js/rules.js"></script>
+  <script src="js/samples.js"></script>
+  <script src="js/app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js" defer></script>
+  <script src="js/reveal.js" defer></script>
+</body>
+</html>
