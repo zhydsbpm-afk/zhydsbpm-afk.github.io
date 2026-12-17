@@ -8,6 +8,9 @@
  *   #autorun=warm|low|spam
  *   #autorun=all        run all four samples one after another
  *   #static             no animations at all (still screenshots without a run)
+ * Query switch:
+ *   ?capture=1          frame-by-frame video capture (tools/record-scroll.mjs): the recorder owns
+ *                       the scroll, so the run log does not scroll itself to follow the steps
  */
 (function () {
   'use strict';
@@ -24,6 +27,7 @@
   var capture = !!autorun || staticShot;
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var speed = autorun === 'all' ? 0.45 : 1;
+  var recorder = /[?&]capture=1(?:&|$)/.test(location.search);
   if (capture) root.classList.add('is-capture');
 
   // ------------------------------------------------------------------ helpers
@@ -139,7 +143,7 @@
   }
   function announce(text) { announcer.textContent = text; }
   function followStep(name) {
-    if (capture) return;
+    if (capture || recorder) return;
     var li = stepEls[name];
     var rect = li.getBoundingClientRect();
     if (rect.bottom > window.innerHeight - 24 || rect.top < 64) {
@@ -523,7 +527,7 @@
     }
     chips.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
     var runlogTop = runlog.getBoundingClientRect().top;
-    if (!capture && runlogTop > window.innerHeight * 0.6) runlog.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    if (!capture && !recorder && runlogTop > window.innerHeight * 0.6) runlog.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
     runPipeline(collectPayload());
   });
 

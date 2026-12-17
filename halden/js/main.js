@@ -10,6 +10,7 @@
      ?static=1   static layout (also used for reduced motion / no JS)
      ?at=0.42    open at 42 % of the pinned story (a real scroll, smoothing off)
      ?debug=1    unit position in <html data-u>, 10 % grid over the frame
+     ?capture=1  no scroll smoothing, for frame-by-frame video capture (tools/record-scroll.mjs)
    ========================================================================== */
 (() => {
   'use strict';
@@ -22,6 +23,8 @@
   const atRaw = q.get('at');
   const AT = atRaw !== null && atRaw !== '' && isFinite(+atRaw) ? clamp(+atRaw, 0, 1) : null;
   const DEBUG = q.has('debug');
+  // ?capture=1: frame-by-frame recording. Same picture as a visit, but no Lenis and no scrub lag
+  const SMOOTH = AT === null && q.get('capture') !== '1';
 
   /* ------------------------------------------------------------------ the story, in units */
   const UNIT_H = 0.9;
@@ -338,28 +341,40 @@
       const st = stage.style;
       const px = (v) => `${Math.round(v * 100) / 100}px`;
       st.setProperty('--fy', px(G.fy)); st.setProperty('--fw', px(G.fw)); st.setProperty('--fh', px(G.fh));
-      // feather: band edges (top + bottom of the visible band) or a letterboxed frame's edges
-      let feather = 'none';
-      if (G.band) {
-        const top = -G.fy, ft = G.box.h * 0.12, fb = G.box.h * 0.1;
-        feather = `linear-gradient(to bottom, transparent ${px(top)}, #000 ${px(top + ft)}, #000 ${px(top + G.box.h - fb)}, transparent ${px(top + G.box.h)})`;
-      } else if (G.fy > 0.5) {
-        feather = 'linear-gradient(to bottom, transparent, #000 7%, #000 92%, transparent)';
-      }
+      // feather: band edges (top + bottom of the visible band) or a letterboxed frame's edges.
+      // featherAt(ox, oy): the same mask for a layer that overhangs the frame by ox / oy px (the canvas)
+      const vf = G.band
+        ? ((d) => { const top = d - G.fy, ft = G.box.h * 0.12, fb = G.box.h * 0.1; return `linear-gradient(to bottom, transparent ${px(top)}, #000 ${px(top + ft)}, #000 ${px(top + G.box.h - fb)}, transparent ${px(top + G.box.h)})`; })
+        : G.fy > 0.5 ? ((d) => `linear-gradient(to bottom, transparent ${px(d)}, #000 ${px(d + 0.07 * G.fh)}, #000 ${px(d + 0.92 * G.fh)}, transparent ${px(d + G.fh)})`) : null;
       // a frame narrower than the window: its side edges melt into the side fills
       G.gap = !G.band && G.fw < G.W - 1;
-      if (G.gap) {
-        const f = (4 * Math.min(1, (G.W - G.fw) / (0.05 * G.W))).toFixed(2);
-        const fx = `linear-gradient(to right, transparent, #000 ${f}%, #000 ${100 - f}%, transparent)`;
-        feather = feather === 'none' ? fx : `${feather}, ${fx}`;
-      }
+      const f = G.gap ? 0.04 * Math.min(1, (G.W - G.fw) / (0.05 * G.W)) : 0;
+      const hf = G.gap ? ((d) => `linear-gradient(to right, transparent ${px(d)}, #000 ${px(d + f * G.fw)}, #000 ${px(d + G.fw - f * G.fw)}, transparent ${px(d + G.fw)})`) : null;
+      G.featherAt = (ox, oy) => [vf && vf(oy), hf && hf(ox)].filter(Boolean).join(', ') || 'none';
+      const feather = G.featherAt(0, 0);
       st.setProperty('--feather', feather);
+      placeCanvas();
       st.setProperty('--mask-comp', feather.includes('), linear') ? 'intersect' : 'add');
       st.setProperty('--wmask-comp', feather.includes('), linear') ? 'source-in' : 'source-over');
       sides.el.forEach((el) => { el.style.display = G.gap ? 'block' : 'none'; });
-      G.feather = G.gap ? 0.04 * Math.min(1, (G.W - G.fw) / (0.05 * G.W)) : 0;
+      G.feather = f;
       sides.key = '';
       lastBy = null; lastPan = null; lastExt = '';
+    }
+    // The canvas overhangs the frame on every side (its pixel margin: player.resize), so that leaning
+    // and drifting with a hold never brings its edges inside the stage. Its CSS box is derived from
+    // the pixel layout, so the frame part lands exactly on the frame (the stills stay on its pixels).
+    function placeCanvas() {
+      const b = player && player.box;
+      if (!G) return;
+      if (!b || !b.w) { G.ovx = G.ovy = 0; return; }
+      const sx = G.fw / b.w, sy = G.fh / b.h;
+      G.ovx = b.x * sx; G.ovy = b.y * sy;
+      const c = els.canvas.style, px = (v) => `${v.toFixed(3)}px`;
+      c.left = px(-G.ovx); c.top = px(-G.ovy);
+      c.width = px(els.canvas.width * sx); c.height = px(els.canvas.height * sy);
+      c.transformOrigin = `${px(G.ovx)} ${px(G.ovy)}`;
+      stage.style.setProperty('--feather-c', G.featherAt(G.ovx, G.ovy));
     }
     // wide, short windows: the frame fits the product (geometry) except through the macro, where
     // it zooms back up to cover the width while the camera itself is zooming in and out (C2, C3)
@@ -532,6 +547,9 @@
     /* -------------------------------------------------------------- frame player */
     let player = null;
     let lastExt = '', lastBy = null, lastPan = null;
+    // canvas overhang on every side, as a fraction of the frame's larger side (> the largest lean +
+    // drift of the canvas near a hold, ~2.5 %)
+    const OVERSCAN = 0.04;
 
     /* -------------------------------------------------------------- side fills (frame narrower than the window) */
     // The picture's own left and right edge columns, averaged into bands and stretched outwards,
@@ -556,7 +574,9 @@
       if (!sides.P && els.plate.complete && els.plate.naturalWidth) sides.P = sampleCols(els.plate);
       const S = curU < 0.9 || !sides.F ? sides.P : sides.F;
       if (!S) return;
-      const fxAbs = lastPan || 0, fyAbs = (lastBy || 0) + G.fy, feather = G.feather * G.fw;
+      // the fills reach OV past the feather, under the frame: when the canvas leans or drifts with a
+      // hold, its feathered edge moves by up to that much and must still melt into the same colours
+      const fxAbs = lastPan || 0, fyAbs = (lastBy || 0) + G.fy, feather = G.feather * G.fw + (G.ovx || 0);
       const wl = Math.max(0, fxAbs) + feather, wr = Math.max(0, G.W - fxAbs - G.fw) + feather;
       const n = S.L.length;
       const grad = (cols) => {
@@ -639,9 +659,11 @@
         const key = `${A}:${blend ? b : -1}:${blend}`;
         exact.ok = A === a && (w <= 0.004 || !!ready[b]);
         if (key === drawnKey && !dirty) { readyCheck(); return; }
+        const { x: ox, y: oy, w: fw, h: fh } = box;
         ctx.globalAlpha = 1;
-        ctx.drawImage(imgs[A], 0, 0, canvas.width, canvas.height);
-        if (blend) { ctx.globalAlpha = blend; ctx.drawImage(imgs[b], 0, 0, canvas.width, canvas.height); ctx.globalAlpha = 1; }
+        ctx.drawImage(imgs[A], ox, oy, fw, fh);
+        if (blend) { ctx.globalAlpha = blend; ctx.drawImage(imgs[b], ox, oy, fw, fh); ctx.globalAlpha = 1; }
+        overscan();
         if (DEBUG) grid();
         drawnKey = key; dirty = false;
         if (G && G.gap && sides.fi !== A) { const S = sampleCols(imgs[A]); if (S) { sides.F = S; sides.fi = A; applySides(); } }
@@ -649,14 +671,32 @@
         html.dataset.frame = String(A + 1);
         readyCheck();
       }
+      // the overscan margin: the frame's edges mirrored outwards (sides first, then top and bottom
+      // over the full width, which fills the corners); only seen when the canvas leans or drifts
+      function overscan() {
+        const { x: ox, y: oy, w: fw, h: fh } = box;
+        const cw = canvas.width, ch = canvas.height;
+        if (!ox && !oy) return;
+        ctx.save();
+        if (ox) {
+          ctx.setTransform(-1, 0, 0, 1, 2 * ox, 0); ctx.drawImage(canvas, ox, oy, ox, fh, ox, oy, ox, fh);
+          ctx.setTransform(-1, 0, 0, 1, 2 * (ox + fw), 0); ctx.drawImage(canvas, fw, oy, ox, fh, fw, oy, ox, fh);
+        }
+        if (oy) {
+          ctx.setTransform(1, 0, 0, -1, 0, 2 * oy); ctx.drawImage(canvas, 0, oy, cw, oy, 0, oy, cw, oy);
+          ctx.setTransform(1, 0, 0, -1, 0, 2 * (oy + fh)); ctx.drawImage(canvas, 0, fh, cw, oy, 0, fh, cw, oy);
+        }
+        ctx.restore();
+      }
       function grid() {
-        ctx.save(); ctx.strokeStyle = 'rgba(160,60,30,.6)'; ctx.fillStyle = 'rgba(140,40,10,.95)';
-        ctx.font = `${Math.round(canvas.width / 90)}px monospace`;
+        const { x: ox, y: oy, w: fw, h: fh } = box;
+        ctx.save(); ctx.translate(ox, oy); ctx.strokeStyle = 'rgba(160,60,30,.6)'; ctx.fillStyle = 'rgba(140,40,10,.95)';
+        ctx.font = `${Math.round(fw / 90)}px monospace`;
         for (let i = 1; i < 20; i += 1) {
-          const x = Math.round((canvas.width * i) / 20) + 0.5, y = Math.round((canvas.height * i) / 20) + 0.5;
+          const x = Math.round((fw * i) / 20) + 0.5, y = Math.round((fh * i) / 20) + 0.5;
           ctx.lineWidth = i % 2 ? 0.5 : 1.2;
-          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
-          if (!(i % 2)) { ctx.fillText((i / 20).toFixed(1), x + 3, canvas.height * 0.5); ctx.fillText((i / 20).toFixed(1), canvas.width * 0.3, y - 3); }
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, fh); ctx.moveTo(0, y); ctx.lineTo(fw, y); ctx.stroke();
+          if (!(i % 2)) { ctx.fillText((i / 20).toFixed(1), x + 3, fh * 0.5); ctx.fillText((i / 20).toFixed(1), fw * 0.3, y - 3); }
         }
         ctx.restore();
       }
@@ -670,18 +710,25 @@
         }
         schedule();
       }
+      // the canvas element is the frame plus G.ov on every side (CSS: .lyr--canvas); box = the frame inside it, in canvas px
+      const box = { x: 0, y: 0, w: 0, h: 0 };
       function resize() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        let w = Math.round(G.fw * dpr), h = Math.round(G.fh * dpr);
+        const ov = Math.ceil(OVERSCAN * Math.max(G.fw, G.fh));
+        const ew = G.fw + 2 * ov, eh = G.fh + 2 * ov;
+        let k = dpr;
         const cap = G.set === 'm' ? 1600 : 2560;
-        if (w > cap) { h = Math.round((h * cap) / w); w = cap; }
+        if (ew * k > cap) k = cap / ew;
+        const w = Math.round(ew * k), h = Math.round(eh * k);
         if (w !== canvas.width || h !== canvas.height) {
           canvas.width = w; canvas.height = h;
           ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
         }
+        box.x = Math.round(ov * k); box.y = Math.round(ov * k); box.w = w - 2 * box.x; box.h = h - 2 * box.y;
+        placeCanvas();
         dirty = true; draw();
       }
-      return { use, allow, seek, resize, exact, get set() { return SET; } };
+      return { use, allow, seek, resize, exact, box, get set() { return SET; } };
     }
 
     /* -------------------------------------------------------------- per-unit state */
@@ -733,6 +780,55 @@
     const stillOk = new WeakSet();
     const stillReady = (el) => { if (!stillOk.has(el) && imgOk(el)) stillOk.add(el); return stillOk.has(el); };
 
+    /* -------------------------------------------------------------- edge cover */
+    // Every layer that reaches the stage's edges (hero plate, hold plates, canvas) must keep covering
+    // them while it leans with the pointer and drifts / scales with the scroll. The hold plates and
+    // the canvas overhang the frame (stills.json plate boxes, OVERSCAN); as a last guard, and for the
+    // hero plate (which has no overhang), cover() gives the least extra scale that brings a layer's
+    // edges back over the stage's edges, pivoting on the far side of the gap so the picture barely
+    // moves (2 px of lean -> ~.1 % scale). It is { k: 1 } whenever the edges are already outside.
+    // visible part of the frame, in frame px: the box (stage or band) clipped to the frame. Where that
+    // is a hard stage edge (not the frame's own feathered edge, nor the band's soft top and bottom),
+    // a layer must overhang it by EDGE px: an edge that only just reaches it (a pan at its end stop,
+    // 390.0 of 390) is antialiased into a faint light line.
+    const EDGE = 0.75;
+    const visRect = () => {
+      const pan = lastPan || 0, m = EDGE, mv = G.band ? 0 : EDGE;
+      return [
+        pan <= 0 ? -pan - m : 0, G.fy <= 0 ? -G.fy - mv : 0,
+        G.W - pan <= G.fw ? G.W - pan + m : G.fw, G.box.h - G.fy <= G.fh ? G.box.h - G.fy + mv : G.fh,
+      ];
+    };
+    // rect: the layer's box on screen [x0, y0, x1, y1] (frame px); returns the scale k about the point p
+    function cover(rect, R) {
+      const e = 1e-3;
+      const axis = (a0, a1, r0, r1) => {
+        const lo = a0 > r0 + e, hi = a1 < r1 - e;
+        if (lo && hi) { const k = (r1 - r0) / (a1 - a0); return { k, p: (r0 - k * a0) / (1 - k) }; }
+        if (lo) return { k: (a1 - r0) / (a1 - a0), p: a1 };
+        if (hi) return { k: (r1 - a0) / (a1 - a0), p: a0 };
+        return { k: 1, p: (a0 + a1) / 2 };
+      };
+      const x = axis(rect[0], rect[2], R[0], R[2]), y = axis(rect[1], rect[3], R[1], R[3]);
+      return { k: Math.max(x.k, y.k), p: [x.p, y.p] };
+    }
+    // a layer placed by `translate(t) scale(s)` about the frame point O, over the frame box L (frame
+    // px): the extra translate d and scale k that keep it over the stage (`translate(t + d) scale(k s)`)
+    const coverOf = (L, O, t, s) => {
+      const c = [O[0] + t[0], O[1] + t[1]];
+      const { k, p } = cover([c[0] + s * (L[0] - O[0]), c[1] + s * (L[1] - O[1]), c[0] + s * (L[2] - O[0]), c[1] + s * (L[3] - O[1])], visRect());
+      return { k, d: k > 1 ? [(k - 1) * (c[0] - p[0]), (k - 1) * (c[1] - p[1])] : [0, 0] };
+    };
+    // hero plate: lift growth (render) + pointer lean (parallax step), scaled about 63% 80% (CSS)
+    let heroLift = 0;
+    const heroShift = [0, 0];
+    function heroPlate() {
+      if (!G) return;
+      const s = 1 + 0.012 * heroLift;
+      const { k, d } = coverOf([0, 0, G.fw, G.fh], [0.63 * G.fw, 0.8 * G.fh], heroShift, s);
+      els.plate.style.transform = k > 1 ? `translate(${d[0].toFixed(3)}px, ${d[1].toFixed(3)}px) scale(${(s * k).toFixed(5)})` : `scale(${s.toFixed(4)})`;
+    }
+
     let lastHud = '', lastNav = '', lastFrost = '';
     function render(u) {
       if (!G) return;
@@ -764,14 +860,15 @@
       }
       // pan
       const fx = (G.W - G.fw) * focusAt(u);
-      const pan = Math.round(fx * 4) / 4;
+      const pan = clamp(Math.round(fx * 4) / 4, Math.min(0, G.W - G.fw), Math.max(0, G.W - G.fw));
       if (pan !== lastPan) { lastPan = pan; stage.style.setProperty('--fx', `${pan}px`); lastExt = ''; }
 
       // hero: the type lifts away faster than the headphones; the headphones come forward a
       // little, then settle back onto the exact pixels of the first frame before it takes over
       const lift = sstep(0, 0.45, u) * (1 - sstep(0.45, 0.82, u));
       els.cut.style.transform = `translate3d(0, ${(-0.022 * lift * G.fh).toFixed(2)}px, 0) scale(${(1 + 0.03 * lift).toFixed(4)})`;
-      els.plate.style.transform = `scale(${(1 + 0.012 * lift).toFixed(4)})`;
+      heroLift = lift;
+      heroPlate();
       const H = G.H;
       const tl0 = clamp(u / 0.9, 0, 1);
       els.lines[0].style.transform = `translate3d(0, ${(-0.34 * H * tl0).toFixed(1)}px, 0)`;
@@ -974,6 +1071,9 @@
         if (key === H.last) continue;
         H.last = key;
         const tp = layerT(H, k, u, STORY.drift.plate, Mo.plate);
+        const pb = H.plate.box;
+        const pc = coverOf([pb[0] * G.fw, pb[1] * G.fh, (pb[0] + pb[2]) * G.fw, (pb[1] + pb[3]) * G.fh], [tp.ox, tp.oy], [tp.tx, tp.ty], tp.s);
+        if (pc.k > 1) { tp.s *= pc.k; tp.tx += pc.d[0]; tp.ty += pc.d[1]; }
         H.plate.img.style.transform = css(tp);
         H.T.plate = tp;
         for (const L of H.layers) {
@@ -999,7 +1099,10 @@
         Ty = canvasT.oy * (1 - sh) + sh * Ty + th[1];
         S *= sh;
       }
-      const ct = Math.abs(S - 1) < 1e-5 && Math.abs(Tx) < 0.01 && Math.abs(Ty) < 0.01 ? '' : `matrix(${S.toFixed(5)}, 0, 0, ${S.toFixed(5)}, ${Tx.toFixed(2)}, ${Ty.toFixed(2)})`;
+      // last guard (the overhang normally covers it)
+      const ox = G.ovx || 0, oy = G.ovy || 0;
+      const cv = cover([Tx - S * ox, Ty - S * oy, Tx + S * (G.fw + ox), Ty + S * (G.fh + oy)], visRect());
+      if (cv.k > 1) { Tx = cv.p[0] * (1 - cv.k) + cv.k * Tx; Ty = cv.p[1] * (1 - cv.k) + cv.k * Ty; S *= cv.k; }      const ct = Math.abs(S - 1) < 1e-5 && Math.abs(Tx) < 0.01 && Math.abs(Ty) < 0.01 ? '' : `matrix(${S.toFixed(5)}, 0, 0, ${S.toFixed(5)}, ${Tx.toFixed(2)}, ${Ty.toFixed(2)})`;
       if (ct !== lastCanvas) { lastCanvas = ct; els.canvas.style.transform = ct; }
       updateMarks();
     }
@@ -1021,6 +1124,8 @@
         hx += (P.tx * kk - hx) * 0.08; hy += (P.ty * kk - hy) * 0.08;
         if (kk === 0 && Math.abs(hx) < 0.01 && Math.abs(hy) < 0.01) { hx = hy = 0; }
         for (const [el, ax, ay] of depth) el.style.translate = hx || hy ? `${(hx * ax).toFixed(2)}px ${(hy * ay).toFixed(2)}px` : '';
+        heroShift[0] = hx || hy ? +(hx * depth[1][1]).toFixed(2) : 0; heroShift[1] = hx || hy ? +(hy * depth[1][2]).toFixed(2) : 0;
+        heroPlate();
         // holds: the pointer eases the same way; holdFx scales it by each hold's envelope
         P.x += (P.tx - P.x) * 0.07; P.y += (P.ty - P.y) * 0.07;
         if (Math.abs(P.tx - P.x) < 0.0005 && Math.abs(P.ty - P.y) < 0.0005) { P.x = P.tx; P.y = P.ty; }
@@ -1036,7 +1141,7 @@
       }, { passive: true });
       html.addEventListener('pointerleave', () => { P.tx = P.ty = 0; kick(); });
       addEventListener('scroll', kick, { passive: true });
-      parallaxOff = () => { if (hx || hy) { hx = hy = 0; for (const [el] of depth) el.style.translate = ''; } };
+      parallaxOff = () => { if (hx || hy) { hx = hy = 0; for (const [el] of depth) el.style.translate = ''; heroShift[0] = heroShift[1] = 0; heroPlate(); } };
     }
 
     /* -------------------------------------------------------------- timeline */
@@ -1048,14 +1153,14 @@
     tl = gsap.timeline({
       defaults: { ease: 'none' },
       // scrub: the story glides to rest ~.6 s after the scroll stops (off for ?at= captures)
-      scrollTrigger: { trigger: story, start: 'top top', end: 'bottom bottom', scrub: AT === null ? 0.6 : true, invalidateOnRefresh: true },
+      scrollTrigger: { trigger: story, start: 'top top', end: 'bottom bottom', scrub: SMOOTH ? 0.6 : true, invalidateOnRefresh: true },
       onUpdate: () => render(tl.time()),
     });
     tl.set({}, {}, STORY.length);
 
     /* -------------------------------------------------------------- smooth scroll + links */
     let lenis = null;
-    if (window.Lenis && AT === null && !q.get('to')) {
+    if (window.Lenis && SMOOTH && !q.get('to')) {
       lenis = new window.Lenis({ lerp: 0.1, smoothWheel: true, wheelMultiplier: 0.9 });
       lenis.on('scroll', ScrollTrigger.update);
       gsap.ticker.add((t) => lenis.raf(t * 1000));

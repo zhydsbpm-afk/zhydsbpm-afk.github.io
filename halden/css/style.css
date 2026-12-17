@@ -222,6 +222,8 @@ html[data-navtone="dark"] .nav__cta:hover { background: #ECE9E4; color: #1C1B19;
 .is-scrub .lyr--still > img { position: absolute; max-width: none; will-change: transform; backface-visibility: hidden; }
 .is-scrub .lyr--still > .hold__plate { z-index: 0; }
 .is-scrub .lyr--canvas { will-change: opacity, transform; transform-origin: 0 0; }
+/* the canvas overhangs the frame (main.js placeCanvas sets its box); its mask is the frame's, shifted */
+.is-scrub .frame .lyr--canvas { -webkit-mask-image: var(--feather-c, var(--feather, none)); mask-image: var(--feather-c, var(--feather, none)); }
 .is-scrub .leaders { display: block; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 7; }
 .is-scrub .ch__still { display: none; }
 
