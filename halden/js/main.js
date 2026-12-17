@@ -71,10 +71,11 @@
   // leader lines: anchor on the part, label point (frame fractions); align 'r' = text runs left of the point
   const MARKS = {
     materials: [
-      { id: 'knit', a: [0.128, 0.40], l: [0.03, 0.932] },
-      { id: 'mics', a: [0.205, 0.465], l: [0.262, 0.878] },
-      { id: 'keys', a: [0.340, 0.590], l: [0.45, 0.878] },
-      { id: 'cap', a: [0.560, 0.330], l: [0.735, 0.085] },
+      // macro v2 (K3 at 1.86x of K1): measured on _assets/keys/K3-macro.png
+      { id: 'knit', a: [0.300, 0.205], l: [0.26, 0.145] },
+      { id: 'mics', a: [0.267, 0.621], l: [0.20, 0.89] },
+      { id: 'keys', a: [0.355, 0.698], l: [0.42, 0.89] },
+      { id: 'cap', a: [0.520, 0.580], l: [0.62, 0.80] },
     ],
     anatomy: [   // from v1 (video-scroll/main.js), measured on the last frame of the explode clip
       { id: 'battery', a: [0.397, 0.767], l: [0.20, 0.55], L: 'g2' },
@@ -85,6 +86,8 @@
     ],
   };
   const HOLD_U = { materials: 6.0, anatomy: 10.2 };
+  // the macro's magnification vs the master (grille-to-rocker distance on the ring: 266 px in K3, 143 px in K1)
+  const MACRO_ZOOM = 1.9;
   // the hold whose layers carry each set of marks (each mark rides its own layer, `L`, default 'cut')
   const MARK_HOLD = { materials: 'k3', anatomy: 'k4' };
   // left contour of the headphones in the hero (frame fractions [y, x]), from the cutout's alpha (img/stills.json)
@@ -935,8 +938,8 @@
       const qn = (id) => clamp((u - c[id][0]) / (c[id][1] - c[id][0]), 0, 1);
       let k, n, unit, p;
       if (u < c.C2[0]) { p = qn('C1'); k = 'Yaw'; n = String(Math.round(lerp(35, 90, p))); unit = '°'; }
-      else if (u < c.C3[0]) { p = qn('C2'); k = 'Zoom'; n = lerp(1, 3.4, p).toFixed(1); unit = '×'; }
-      else if (u < c.C4[0]) { p = qn('C3'); k = 'Zoom'; n = lerp(3.4, 1, p).toFixed(1); unit = '×'; }
+      else if (u < c.C3[0]) { p = qn('C2'); k = 'Zoom'; n = lerp(1, MACRO_ZOOM, p).toFixed(1); unit = '×'; }
+      else if (u < c.C4[0]) { p = qn('C3'); k = 'Zoom'; n = lerp(MACRO_ZOOM, 1, p).toFixed(1); unit = '×'; }
       else if (u < c.C5[0]) { p = qn('C4'); k = 'Parts loose'; n = String(Math.round(lerp(1, 41, p))); unit = '/41'; }
       else { p = qn('C5'); k = 'Screws in'; n = String(Math.round(lerp(0, 12, p))); unit = '/12'; }
       const key = `${k}|${n}|${unit}`;
