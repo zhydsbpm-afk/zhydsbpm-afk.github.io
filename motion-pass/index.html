@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Motion Pass: the same small-business page, before and after scroll animation</title>
+  <meta name="description" content="A concept page for a fictional coffee roaster with a Motion off / Motion on switch. Same layout and content; with motion on it gains scroll reveals, a pinned scene, stacked cards, counters and a layered hero.">
+  <meta name="theme-color" content="#F3EEE6">
+  <meta name="color-scheme" content="light">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Motion Pass">
+  <meta property="og:title" content="Motion Pass: the same page, before and after scroll animation">
+  <meta property="og:description" content="Flip one switch to compare an ordinary small-business page with and without a motion pass. A portfolio concept.">
+  <meta property="og:image" content="https://zhydsbpm-afk.github.io/motion-pass/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Quillfield Coffee Roasters page with a red drum roaster and the Motion off / on switch">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Motion Pass: the same page, before and after scroll animation">
+  <meta name="twitter:description" content="One ordinary business page, one switch: motion off, motion on. Portfolio concept.">
+  <meta name="twitter:image" content="https://zhydsbpm-afk.github.io/motion-pass/img/og-image.jpg">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23231D18'/%3E%3Cpath d='M16 7c-4 0-7 4-7 9s3 9 7 9 7-4 7-9-3-9-7-9zm0 0c-2 3-2 6 0 9s2 6 0 9' fill='none' stroke='%23B23B2F' stroke-width='2.2'/%3E%3C/svg%3E">
+
+  <script>
+    /* Motion Pass state, decided before first paint so the page never flashes the wrong state.
+       on  = default; off = ?motion=off, or the device asks for reduced motion. No JS = static page. */
+    (function (d) {
+      var h = d.documentElement;
+      h.classList.remove('no-js'); h.classList.add('js');
+      var q = /[?&]motion=off(&|$)/.test(location.search);
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      h.dataset.motion = (q || reduce) ? 'off' : 'on';
+      if (reduce) h.dataset.reduce = '1';
+      if (h.dataset.motion === 'on') h.classList.add('mp-pending');
+      // Safety net: if the animation library never arrives, show the static page.
+      setTimeout(function () { if (!h.classList.contains('mp-ready')) { h.classList.remove('mp-pending'); h.classList.add('mp-failed'); } }, 4000);
+    })(document);
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Young+Serif&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <meta property="og:url" content="https://zhydsbpm-afk.github.io/motion-pass/">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Demo frame (not part of the business page) -->
+  <aside class="demo-bar" aria-label="About this demo">
+    <p><span class="demo-bar__tag">Motion Pass demo</span> The same page, before and after a motion pass. Flip the switch.<a href="#motion-pass" class="demo-bar__more">What’s included</a></p>
+  </aside>
+
+  <!-- The switch (demo frame). Hidden without JS: the static page is what you get. -->
+  <div class="mp" id="mp">
+    <p class="mp__hint" id="mp-hint" hidden>Try it: switch motion off, then on again.</p>
+    <p class="mp__why" id="mp-why" hidden>Motion is off because your device asks for reduced motion.</p>
+    <button class="mp__switch" id="mp-switch" type="button" role="switch" aria-checked="true" aria-describedby="mp-desc">
+      <span class="mp__label">Motion</span>
+      <span class="mp__track" aria-hidden="true"><span class="mp__opt mp__opt--off">Off</span><span class="mp__opt mp__opt--on">On</span><span class="mp__knob"></span></span>
+    </button>
+    <span id="mp-desc" class="sr-only">Turns the scroll animation of this demo page on or off. The content stays the same.</span>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap site-header__in">
+      <a class="logo" href="#top" aria-label="Quillfield Coffee Roasters, back to top">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5c-4.6 0-8 4.9-8 11s3.4 11 8 11 8-4.9 8-11S20.6 5 16 5zm0 0c-2.4 3.6-2.4 7.4 0 11s2.4 7.4 0 11"/></svg>
+        <span>Quillfield</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#coffee">Coffee</a>
+        <a href="#process">How we roast</a>
+        <a href="#wholesale">Wholesale</a>
+        <a href="#visit">Visit</a>
+      </nav>
+      <a class="btn btn--small" href="#coffee"><span>Order beans</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero: plate, headline and roaster are separate layers of one photograph -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__stage" data-hero>
+        <div class="hero__layer hero__layer--plate" data-depth="plate">
+          <picture>
+            <source media="(max-width: 699.98px)" srcset="img/hero-plate-m-720.webp 720w, img/hero-plate-m-1080.webp 1080w" sizes="100vw">
+            <img src="img/hero-plate-1280.webp" srcset="img/hero-plate-1280.webp 1280w, img/hero-plate-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high">
+          </picture>
+        </div>
+        <div class="hero__copy" data-depth="title">
+          <p class="eyebrow">Small-batch coffee roasters · Saltmarket Yard</p>
+          <h1 id="hero-title" class="hero__title" data-lines>Roasted on<span class="br-m"></span> Tuesday.<br> In your grinder<span class="br-m"></span> by Friday.</h1>
+        </div>
+        <div class="hero__layer hero__layer--subject" data-depth="subject">
+          <picture>
+            <source media="(max-width: 699.98px)" srcset="img/hero-roaster-m-720.webp 720w, img/hero-roaster-m-1080.webp 1080w" sizes="100vw">
+            <img src="img/hero-roaster-1280.webp" srcset="img/hero-roaster-1280.webp 1280w, img/hero-roaster-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Our 15 kg drum roaster, with its red front panel, in the Saltmarket Yard workshop">
+          </picture>
+        </div>
+      </div>
+      <div class="wrap hero__under">
+        <p class="hero__lede" data-reveal>We roast two days a week on one 15 kg drum and post the same afternoon. Every bag carries its roast date, so you know exactly how fresh it is.</p>
+        <div class="hero__actions" data-reveal>
+          <a class="btn" href="#coffee"><span>See this week’s coffee</span></a>
+          <a class="link-arrow" href="#process">How a bag gets to you <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Intro + 3 facts -->
+    <section class="intro" id="about" aria-labelledby="intro-title">
+      <div class="wrap intro__grid">
+        <h2 id="intro-title" class="h2" data-lines>A two-person roastery in a former bus garage, since 2016.</h2>
+        <div class="intro__body">
+          <p data-reveal>Quillfield started with a 1 kg sample roaster and a market stall. Today we supply cafés and offices across Port Alder and post to subscribers in 41 states, still from the same yard, still tasting every batch before it is packed.</p>
+          <ul class="facts" data-stagger>
+            <li><b>15 kg</b><span>gas-fired drum roaster, installed 2019</span></li>
+            <li><b>Tue &amp; Thu</b><span>roast days; posted by 3 pm the same day</span></li>
+            <li><b>84+</b><span>minimum cupping score for any coffee we buy</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products -->
+    <section class="coffee" id="coffee" aria-labelledby="coffee-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="coffee-title" class="h2" data-lines>This week’s coffee</h2>
+          <p data-reveal>Four coffees, all roasted to order. Whole bean or ground for your brewer, 12 oz bags.</p>
+        </div>
+        <ul class="cards" data-stagger>
+          <li class="card">
+            <p class="card__kind">House espresso</p>
+            <h3 class="card__name">Saltmarket</h3>
+            <p class="card__origin">Brazil Mogiana &amp; Colombia Huila</p>
+            <p class="card__notes">Milk chocolate, hazelnut, red apple</p>
+            <dl class="card__meta"><div><dt>Roast</dt><dd><i class="roast" style="--r:3"></i>Medium</dd></div><div><dt>Rest</dt><dd>5–30 days</dd></div></dl>
+            <p class="card__price"><span>$17</span><a href="#visit" class="card__link">Add to order <span aria-hidden="true">→</span></a></p>
+          </li>
+          <li class="card">
+            <p class="card__kind">Single origin, filter</p>
+            <h3 class="card__name">Guji Hambela</h3>
+            <p class="card__origin">Ethiopia, washed, 2,150 m</p>
+            <p class="card__notes">Bergamot, white peach, black tea</p>
+            <dl class="card__meta"><div><dt>Roast</dt><dd><i class="roast" style="--r:1"></i>Light</dd></div><div><dt>Rest</dt><dd>3–21 days</dd></div></dl>
+            <p class="card__price"><span>$21</span><a href="#visit" class="card__link">Add to order <span aria-hidden="true">→</span></a></p>
+          </li>
+          <li class="card">
+            <p class="card__kind">Decaf</p>
+            <h3 class="card__name">La Plata</h3>
+            <p class="card__origin">Colombia, sugarcane process</p>
+            <p class="card__notes">Brown sugar, cocoa, ripe plum</p>
+            <dl class="card__meta"><div><dt>Roast</dt><dd><i class="roast" style="--r:3"></i>Medium</dd></div><div><dt>Rest</dt><dd>4–30 days</dd></div></dl>
+            <p class="card__price"><span>$18</span><a href="#visit" class="card__link">Add to order <span aria-hidden="true">→</span></a></p>
+          </li>
+          <li class="card card--sub">
+            <p class="card__kind">Subscription</p>
+            <h3 class="card__name">The Fortnightly</h3>
+            <p class="card__origin">A different coffee every 2 weeks</p>
+            <p class="card__notes">Roasted to order, free shipping, skip or pause any time</p>
+            <dl class="card__meta"><div><dt>Bags</dt><dd>1 or 2 per delivery</dd></div><div><dt>From</dt><dd>$16 a bag</dd></div></dl>
+            <p class="card__price"><span>$16</span><a href="#visit" class="card__link">Start a subscription <span aria-hidden="true">→</span></a></p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Process: becomes the pinned scene with motion on (wide screens) -->
+    <section class="process" id="process" aria-labelledby="process-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="process-title" class="h2" data-lines>How a bag gets to you</h2>
+          <p data-reveal>Four steps, the same every week. From the day green coffee arrives to the box on your step.</p>
+        </div>
+      </div>
+      <div class="process__stage">
+        <div class="wrap process__inner">
+          <ol class="steps">
+            <li class="step">
+              <figure class="step__fig" data-wipe><img src="img/p1-green-800.webp" srcset="img/p1-green-480.webp 480w, img/p1-green-800.webp 800w, img/p1-green-1200.webp 1200w" sizes="(min-width: 900px) 42vw, 92vw" width="1200" height="1500" loading="lazy" alt="An open jute sack of green coffee beans with a red-handled scoop"></figure>
+              <div class="step__text">
+                <p class="step__num">01 <span>Sourcing</span></p>
+                <h3>We buy from four importers we have visited.</h3>
+                <p>Every lot is sample-roasted and cupped before we commit. Below 84 points it goes back. This year that left 11 origins on the list.</p>
+                <p class="step__stat"><b>11</b> origins in 2026</p>
+              </div>
+            </li>
+            <li class="step">
+              <figure class="step__fig" data-wipe><img src="img/p2-roast-800.webp" srcset="img/p2-roast-480.webp 480w, img/p2-roast-800.webp 800w, img/p2-roast-1200.webp 1200w" sizes="(min-width: 900px) 42vw, 92vw" width="1200" height="1500" loading="lazy" alt="Freshly roasted beans pouring from the red drum door into the cooling tray"></figure>
+              <div class="step__text">
+                <p class="step__num">02 <span>Roasting</span></p>
+                <h3>Batches of up to 15 kg, logged to the second.</h3>
+                <p>A roast takes 11 to 13 minutes. Each one is logged with charge temperature, first crack and drop, so a coffee tastes the same in week 1 and week 30.</p>
+                <p class="step__stat"><b>96</b> roasts a month</p>
+              </div>
+            </li>
+            <li class="step">
+              <figure class="step__fig" data-wipe><img src="img/p3-cupping-800.webp" srcset="img/p3-cupping-480.webp 480w, img/p3-cupping-800.webp 800w, img/p3-cupping-1200.webp 1200w" sizes="(min-width: 900px) 42vw, 92vw" width="1200" height="1500" loading="lazy" alt="A row of white cupping bowls with ground coffee on an oak table"></figure>
+              <div class="step__text">
+                <p class="step__num">03 <span>Cupping</span></p>
+                <h3>Every batch is tasted the next morning.</h3>
+                <p>Six bowls per batch, at 9 am, before a single bag is filled. If a roast is off, it becomes staff coffee, not your coffee.</p>
+                <p class="step__stat"><b>6</b> bowls per batch</p>
+              </div>
+            </li>
+            <li class="step">
+              <figure class="step__fig" data-wipe><img src="img/p4-pack-800.webp" srcset="img/p4-pack-480.webp 480w, img/p4-pack-800.webp 800w, img/p4-pack-1200.webp 1200w" sizes="(min-width: 900px) 42vw, 92vw" width="1200" height="1500" loading="lazy" alt="Plain kraft coffee bags with red tin-ties packed in a shipping box"></figure>
+              <div class="step__text">
+                <p class="step__num">04 <span>Packing</span></p>
+                <h3>Packed by hand, posted by 3 pm.</h3>
+                <p>Valve bags, roast date on the label, recyclable box. Most orders arrive in one to two working days.</p>
+                <p class="step__stat"><b>1–2</b> working days to your door</p>
+              </div>
+            </li>
+          </ol>
+          <div class="process__rail" aria-hidden="true"><span class="process__bar"><i></i></span><span class="process__count"><b>01</b> / 04</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Numbers -->
+    <section class="numbers" id="wholesale" aria-labelledby="numbers-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="numbers-title" class="h2" data-lines>Wholesale, by the numbers</h2>
+          <p data-reveal>We roast for cafés, bakeries and offices within a day’s drive, with free training on the first delivery.</p>
+        </div>
+        <ul class="stats" data-stagger>
+          <li><b data-count="38">38</b><span>cafés and offices we deliver to every week</span></li>
+          <li><b data-count="2140" data-sep=",">2,140</b><span>bags posted in November</span></li>
+          <li><b data-count="96">96</b><span>roasts a month on one machine</span></li>
+          <li><b data-count="24" data-suffix=" h">24 h</b><span>longest wait from roast to post</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Testimonials: stacked cards with motion on -->
+    <section class="quotes" aria-labelledby="quotes-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="quotes-title" class="h2" data-lines>What customers tell us</h2>
+          <p data-reveal>Shortened to initials. The customers are fictional, like the business.</p>
+        </div>
+        <ul class="qcards">
+          <li class="qcard">
+            <blockquote><p>“We moved our espresso to Saltmarket in March. Dialling in takes one shot on a Monday and it holds all week.”</p></blockquote>
+            <p class="qcard__who"><span class="initials" aria-hidden="true">RD</span><span><b>R. D.</b> Café owner, two sites</span></p>
+          </li>
+          <li class="qcard">
+            <blockquote><p>“The roast date is on every bag, and it has never been more than four days old when it lands.”</p></blockquote>
+            <p class="qcard__who"><span class="initials" aria-hidden="true">MK</span><span><b>M. K.</b> Subscriber since 2022</span></p>
+          </li>
+          <li class="qcard">
+            <blockquote><p>“Their decaf is the first one our regulars order on purpose. We sell about 40 cups of it a week.”</p></blockquote>
+            <p class="qcard__who"><span class="initials" aria-hidden="true">JA</span><span><b>J. A.</b> Bakery owner</span></p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="visit" aria-labelledby="contact-title">
+      <div class="wrap contact__grid">
+        <div class="contact__info">
+          <h2 id="contact-title" class="h2" data-lines>Order wholesale, or come and taste.</h2>
+          <p data-reveal>Free tasting at the roastery every Saturday, 10 am to 1 pm. Wholesale samples are posted within a week of your message.</p>
+          <dl class="addr" data-stagger>
+            <div><dt>Roastery</dt><dd>Unit 4, Saltmarket Yard, Port Alder</dd></div>
+            <div><dt>Open</dt><dd>Sat 10:00–13:00 for tastings</dd></div>
+            <div><dt>Email</dt><dd>hello@quillfield.example</dd></div>
+          </dl>
+        </div>
+        <form class="form" id="contact-form" data-reveal novalidate>
+          <p class="form__demo">Demo form: nothing is sent anywhere.</p>
+          <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="off"></div>
+          <div class="field"><label for="f-biz">Café or business</label><input id="f-biz" name="business" autocomplete="off"></div>
+          <div class="field"><label for="f-vol">Coffee per week</label>
+            <select id="f-vol" name="volume"><option>Under 5 kg</option><option>5–15 kg</option><option>15–40 kg</option><option>Over 40 kg</option></select></div>
+          <div class="field field--wide"><label for="f-msg">Anything we should know</label><textarea id="f-msg" name="message" rows="3"></textarea></div>
+          <button class="btn" type="submit"><span>Request samples</span></button>
+          <p class="form__status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Demo frame: honest scope note -->
+    <section class="scope" id="motion-pass" aria-labelledby="scope-title">
+      <div class="wrap scope__grid">
+        <div>
+          <p class="scope__tag">About this demo</p>
+          <h2 id="scope-title" class="scope__title">What a motion pass adds, and what it leaves alone</h2>
+          <p>Quillfield is an ordinary small-business page. The motion pass is a layer on top of it. With the switch off you see the page as a client might already have it.</p>
+          <p>It does <b>not</b> change your layout, copy, images, fonts or CMS. When a visitor’s device asks for reduced motion, the page opens with motion off.</p>
+          <p>It is added through custom code (GSAP and ScrollTrigger), so it works inside Webflow, WordPress or Shopify pages as an embed.</p>
+        </div>
+        <div>
+          <p class="scope__tag">Effects used on this page</p>
+          <ol class="effects">
+            <li><a href="#top"><b>Layered hero parallax</b><span>scroll and mouse move the photo layers at different speeds</span></a></li>
+            <li><a href="#about"><b>Line-by-line headline reveal</b><span>each line of a heading rises out of a mask</span></a></li>
+            <li><a href="#about"><b>Fade-up reveals</b><span>text, facts and cards enter as they scroll in</span></a></li>
+            <li><a href="#process"><b>Image wipe reveal</b><span>photos uncover from the bottom edge</span></a></li>
+            <li><a href="#process"><b>Pinned scene</b><span>the process holds still while its four steps play</span></a></li>
+            <li><a href="#wholesale"><b>Counters</b><span>numbers count up once when they arrive</span></a></li>
+            <li><a href="#quotes-title"><b>Stacked cards</b><span>testimonials pile on top of each other</span></a></li>
+            <li><a href="#coffee"><b>Hover states</b><span>buttons, cards and links respond to the pointer</span></a></li>
+            <li><a href="#visit"><b>Smooth anchor scrolling</b><span>menu links glide to their section</span></a></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__in">
+      <p class="logo logo--foot"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5c-4.6 0-8 4.9-8 11s3.4 11 8 11 8-4.9 8-11S20.6 5 16 5zm0 0c-2.4 3.6-2.4 7.4 0 11s2.4 7.4 0 11"/></svg><span>Quillfield Coffee Roasters</span></p>
+      <p>Unit 4, Saltmarket Yard, Port Alder · Roasting Tuesdays and Thursdays</p>
+      <p class="footer__note">Portfolio concept — fictional business.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollToPlugin.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+  <script src="motion-pass.js"></script>
+</body>
+</html>
