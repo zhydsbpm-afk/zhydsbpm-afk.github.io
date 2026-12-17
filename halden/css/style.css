@@ -199,6 +199,10 @@ html[data-navtone="dark"] .nav__cta:hover { background: #ECE9E4; color: #1C1B19;
    ========================================================================== */
 .is-scrub .story { position: relative; height: calc(var(--units, 14) * var(--unit-h, 90svh) + 100svh); }
 .is-scrub .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; padding-top: 0; }
+/* until main.js has measured the stage (it waits for GSAP from the CDN), the hero sits at placeholder
+   positions (headline missing or clipped) and then jumps into place: a visible glitch and a CLS of ~0.5.
+   Keep the stage unpainted until then; the 8 s fallback (is-static) shows everything anyway. */
+.is-scrub:not(.scrub-ready) .stage { visibility: hidden; }
 .is-scrub .ext { display: block; position: absolute; inset: 0; z-index: 0; background: var(--paper); }
 .is-scrub .ext i { position: absolute; left: 0; right: 0; }
 .is-scrub .ext__t { top: 0; height: calc(var(--fy-abs, 0px) + var(--fh, 100%) * .5); background: var(--ext-t, var(--paper)); }

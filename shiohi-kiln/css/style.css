@@ -198,6 +198,10 @@ html[data-navbar="solid"][data-navtone="dark"] .nav::before { background: linear
   position: sticky; top: 0; height: 100svh; overflow: hidden;
   color: var(--ink);
 }
+/* until main.js has measured the stage (it waits for GSAP from the CDN), the layers sit at placeholder
+   sizes (a stretched pot on phones) and then jump into place: a visible glitch and a CLS of ~0.3.
+   Keep the stage unpainted until then; the 8 s fallback (is-static) shows everything anyway. */
+.is-scrub:not(.scrub-ready) .stage { visibility: hidden; }
 .is-scrub .ext { display: block; position: absolute; inset: 0; z-index: 0; background: var(--paper); }
 .is-scrub .ext i { position: absolute; left: 0; right: 0; }
 .is-scrub .ext__t { top: 0; height: calc(var(--by) + var(--bh) * .5); background: var(--ext-t, var(--paper)); }
@@ -607,3 +611,6 @@ html[data-tone="dark"] .nav, html[data-navtone="dark"] .nav, .is-scrub .stage[da
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+/* short phone viewports (Safari with its bars showing): the scroll cue would sit on the firing dates */
+@media (max-height: 720px) { .is-scrub.is-band .hero__cue { display: none; } }

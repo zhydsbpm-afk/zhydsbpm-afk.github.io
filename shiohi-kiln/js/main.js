@@ -190,7 +190,14 @@
     const mm = gsap.matchMedia();
     mm.add('(min-width: 768px) and (min-height: 560px)', () => {
       html.classList.add('shelf-rail');
-      const dist = () => Math.max(0, Math.ceil(track.scrollWidth - document.documentElement.clientWidth));
+      // travel = right edge of the last item + the track's end padding - viewport. Not track.scrollWidth:
+      // WebKit and Firefox size the width:max-content track ~384 px wider than its items at 1440 px
+      // (an empty tail at the end of the rail and a longer hold); Chromium does not.
+      const dist = () => {
+        const last = track.lastElementChild;
+        const end = last.offsetLeft - track.offsetLeft + last.offsetWidth + (parseFloat(getComputedStyle(track).paddingRight) || 0);
+        return Math.max(0, Math.ceil(end - document.documentElement.clientWidth));
+      };
       // to scale: one px-per-cm (--k) for all five, as large as the tallest pot (Shio, 32.74 cm with its
       // margins) allows once the tallest caption and some air are taken off the rail's height
       const fitK = () => {

@@ -28,6 +28,7 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,200..800;1,100..125,200..800&amp;family=Azeret+Mono:wght@400;500;600&amp;display=swap">
   <link rel="stylesheet" href="style.css">
+  <link rel="preload" as="image" href="assets/contours-light.svg" fetchpriority="high">
   <script>
     /* Motion gate. The page is complete without JS. "motion-pending" only hides the hero intro
        until the animation layer boots; motion.js swaps it for "motion" once GSAP is verified.
@@ -757,12 +758,12 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js" defer></script>
   <!-- Motion layer (progressive enhancement). If any library fails to load, the page stays fully static. -->
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" onerror="window.__tmNoMotion()"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" onerror="window.__tmNoMotion()"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" onerror="window.__tmNoMotion()"></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" onerror="window.__tmNoMotion()"></script>
-  <script src="motion.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer onerror="window.__tmNoMotion()"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer onerror="window.__tmNoMotion()"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer onerror="window.__tmNoMotion()"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" defer onerror="window.__tmNoMotion()"></script>
+  <script src="motion.js" defer></script>
 </body>
 </html>

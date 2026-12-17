@@ -67,7 +67,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 /* ---------- top bar ---------- */
 .topbar { position: sticky; top: 0; z-index: 20; background: rgba(245, 243, 238, .94); border-bottom: 1px solid var(--line); }
-@supports (backdrop-filter: blur(1px)) { .topbar { background: rgba(245, 243, 238, .86); backdrop-filter: saturate(1.2) blur(8px); } }
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) { .topbar { background: rgba(245, 243, 238, .86); -webkit-backdrop-filter: saturate(1.2) blur(8px); backdrop-filter: saturate(1.2) blur(8px); } }
 .topbar__inner { display: flex; align-items: center; gap: 28px; height: 56px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; }
 .brand__mark { width: 22px; height: 22px; }
